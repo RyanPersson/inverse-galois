@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverse Galois Atlas · over ℚ</title>
+<style>
+:root {--ink:#172f32;--slate:#445f63;--line:#d3dcd7;--green:#136457;--pale:#e0eee7;--paper:#fafaf6;--amber:#945108;--gold:#f8e7c7;--blue:#2b5886}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:#123434;color:white;padding:27px 0 0}
+.wrap{width:min(1180px,92%);margin:auto}
+.brand,.flex,nav,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#b7dcd0}
+.brand svg{width:40px;height:30px}
+#date{margin-left:auto}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.15;margin:.5em 0}
+h1{font-size:clamp(33px,4vw,50px);letter-spacing:-.03em;margin:18px 0 9px}
+h2{font-size:29px}
+h3{font-size:24px}
+header p{margin:0 0 20px;color:#d7e5df}
+button,select,input{font:inherit;color:inherit;cursor:pointer;background:white;border:1px solid #b9c8c4;border-radius:6px;padding:8px 12px}
+button:hover{border-color:var(--green);box-shadow:0 1px 3px #112e2e1c}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #198dde;outline-offset:2px}
+nav{gap:24px}
+nav button{color:#cfdfda;font-size:15px;font-weight:600;border:0;border-radius:0;background:transparent;border-bottom:3px solid transparent;padding:12px 0}
+nav button[aria-pressed=true],nav button:hover{color:#fff;border-color:#a1ddbe}
+main{padding:18px 0 44px}
+main>div.flex{justify-content:space-between;margin-bottom:6px}
+p{margin:6px 0 13px}
+a{color:#096359;text-underline-offset:3px}
+.small,small,label,footer,.legend{font-size:14px;color:var(--slate)}
+.label{font:600 12px/1.5 system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;color:var(--slate)}
+.layout{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);gap:26px;margin-top:19px;align-items:start}
+#view{min-width:0}
+#detail{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px;position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+#detail p {font-size:15px}
+.chip{font-weight:650;font-size:13px;padding:3px 8px;display:inline-block;border-radius:4px}
+.established{background:var(--pale);color:var(--green)}
+.reported{background:var(--gold);color:var(--amber)}
+.unknown{background:#eef0ef;color:#56696c}
+.conditional{background:#e6efff;color:var(--blue)}
+.legend{gap:8px;margin:10px 0}
+.rule{padding:13px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.rule:last-child{padding-bottom:0}
+.rule summary{cursor:pointer}
+.rule p{margin:6px 0}
+.rule a{font-weight:550}
+.detail-title{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#detail h3{margin:8px 0;overflow-wrap:anywhere}
+#detail .small{overflow-wrap:anywhere}
+.tablewrap{overflow:auto;max-height:72vh;padding:0 2px 5px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--slate);position:sticky;top:0;background:var(--paper);z-index:2}
+td,th{text-align:left;padding:9px 6px;border-bottom:1px solid var(--line)}
+table.matrix{table-layout:fixed;min-width:466px;border-spacing:4px}
+.matrix th,.matrix td{text-align:center;border:0;padding:0}
+.matrix th{font-size:13px;padding:4px}
+.matrix tbody th{position:sticky;left:0;z-index:1}
+.matrix button{width:100%;padding:5px 0;font:600 17px/1.3 system-ui,sans-serif;border:1px solid transparent;border-radius:4px}
+.matrix button:hover,.matrix button[aria-pressed=true]{border-color:var(--ink);outline:1px solid var(--ink);outline-offset:0}
+.matrix button[aria-pressed=true]{background:var(--ink);color:white}
+.link{font-weight:650;font-size:15px;color:var(--green);border:0;background:transparent;padding:4px;white-space:nowrap}
+tr:has(.link[aria-pressed=true]) td{background:var(--pale)}
+#tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#tools>*{max-width:100%;font-size:14px}
+input{cursor:text;max-width:100%}
+#tools button[aria-pressed=true]{background:var(--green);color:white}
+footer{border-top:1px solid var(--line);padding:18px 0 36px}
+[hidden]{display:none!important}
+code{font:13px ui-monospace,monospace;overflow-wrap:anywhere;background:#f0f3f2;padding:2px 4px}
+@media(max-width:840px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:18px}
+ .tablewrap{max-height:44vh}
+ #detail{max-height:none;position:static}
+ table.matrix{min-width:306px;border-spacing:2px}
+ .matrix th{padding:3px 0;font-size:12px;white-space:nowrap}
+ nav{gap:12px}
+ nav button{font-size:14px}
+ header{padding-top:16px}
+ .brand{font-size:10px;gap:6px}
+ main{padding-top:8px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="brand">
+<svg aria-hidden="true" viewBox="0 0 46 34" fill="none" stroke="#a1ddbe" stroke-width="1.6">
+<path d="M23 3 4 17l19 14 19-14ZM23 3v28"/><g fill="#a1ddbe">
+<circle cx="23" cy="3" r="2.2"/><circle cx="4" cy="17" r="2.2"/><circle cx="42" cy="17" r="2.2"/><circle cx="23" cy="31" r="2.2"/><circle cx="23" cy="17" r="2.2"/></g></svg>
+Finite groups over ℚ <span id="date"></span></div>
+<h1>Inverse Galois Atlas</h1>
+<p>Which finite groups occur as Galois groups over the rationals?</p>
+<nav id="tabs" aria-label="Explore"></nav>
+</div></header>
+<main class="wrap">
+<noscript>This offline explorer needs JavaScript. Read STATUS.md for the survey.</noscript>
+<div class="flex"><h2 id="heading"></h2><div id="tools"></div></div>
+<p id="explain"></p>
+<div class="legend">
+<span class="chip established">✓ Established</span>
+<span class="chip reported">◆ Reported</span>
+<span class="chip unknown">· No match</span>
+<span>A missing record says nothing about openness.</span>
+</div>
+<div class="layout">
+<section id="view" aria-label="Results"></section>
+<aside id="detail" aria-live="polite" aria-label="Evidence"></aside>
+</div>
+</main>
+<footer class="wrap">
+<a href="https://github.com/RyanPersson/inverse-galois/blob/main/STATUS.md">Read the survey</a>
+ · <a href="https://github.com/RyanPersson/inverse-galois/blob/main/docs/lean.md">Lean proofs</a>
+ · <a href="https://github.com/RyanPersson/inverse-galois">Data and code</a>
+</footer>
+<script>
+const db = /*DATA*/;
+const byId = id => document.getElementById(id);
+const esc = text => String(text).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const symbols = {established:"✓",reported:"◆",unknown:"·",conditional:"?"};
+const label = s => s==="unknown"?"No match":s[0].toUpperCase()+s.slice(1);
+const badge = s => '<span class="chip '+s+'">'+symbols[s]+' '+label(s)+'</span>';
+const groupLabel = k => k.replace(/^(PSL|SL|PSU|PSp) (\d+) (\d+)$/, "$1$2($3)").replace(/^(Sz|G2) (\d+)$/, "$1($2)").replace(/^A (\d+)$/, "A$1");
+const tabs = ["Matrix","Groups","Families","Timeline"];
+const view = byId("view"), detail = byId("detail"), tools = byId("tools");
+byId("date").textContent="Reviewed "+db.meta.reviewed;
+byId("tabs").innerHTML=tabs.map((t,i)=>'<button data-tab="'+i+'">'+t+'</button>').join("");
+let mode=0,kind="PSL", selected="",list="Seven updates", filter="",family="PSL";
+function source(key) {
+  const s=db.refs[key];
+  return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.authors)+' ↗</a> · '+esc(s.publication);
+}
+function rule(id,via="",showCondition=false) {
+  const r=db.rules[id];
+  const lean=r.lean==="external"?"external reference":r.lean==="untracked"?"no local proof indexed":r.lean;
+  return '<div class="rule">'+badge(r.math)+' <small>'+esc(id)+'</small><p>'+esc(r.statement)+'</p>'+
+    (showCondition && r.when ? '<p><code>'+esc(JSON.stringify(r.when))+'</code></p>':'')+
+    (r.quantifiers?'<small>Context only · no individual matches</small><br>':'')+
+    source(r.source)+'<div class="small">'+esc(r.locator)+'</div>'+
+    (via && via!=="direct"?'<p class="small">Via '+esc(via)+(via.startsWith("central quotient")?" · ordinary conclusion only":"")+'</p>':'')+
+    '<div class="small">Lean · '+esc(lean)+'</div>'+
+    (r.computation==="local-factorizations"?'<p class="small">Local check of discriminant and modular factors only.</p>':'')+'</div>';
+}
+function setDetail(html) {
+  detail.innerHTML=html;
+  detail.scrollTop=0;
+}
+function select(key) {
+  selected=key;
+  view.querySelectorAll("[data-group]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.group===key)));
+  const g=db.groups[key];
+  if(!g){setDetail("Select a group to inspect the sources.");return;}
+  let body='<div class="label">Evidence over ℚ</div><div class="detail-title"><h3>'+esc(groupLabel(key))+'</h3>'+badge(g.status)+'</div>'+
+    '<p class="small">Order '+g.order+(g.p?'<br>p = '+g.p+' · f = '+g.f:'')+(g.aliases.length?'<br>Also '+g.aliases.map(k=>esc(groupLabel(k))).join(", "):"")+'</p>';
+  body+=g.evidence.map(([id,via])=>rule(id,via)).join("")||
+    "<p>No pointwise result indexed. An existence or density statement cannot settle this cell.</p>";
+  const w=db.meta.watch.find(w=>w.group===key);
+  if(w) body+='<div class="rule"><p>'+esc(w.note)+'</p>'+source(w.source)+'</div>';
+  if(key.startsWith("SL 2 ")&&BigInt(key.split(" ")[2])%2n)
+    body+='<div class="rule">The central kernel has order 2. A projective realization alone does not give a proper lift.</div>';
+  setDetail(body);
+}
+function heading(title,desc){
+  byId("heading").textContent=title;
+  byId("explain").textContent=desc;
+}
+function matrix() {
+  heading(kind+"₂(pᶠ)","Rows give the prime p. Columns give the extension degree f. Select a cell to see its sources.");
+  tools.innerHTML=["PSL","SL"].map(k=>'<button aria-pressed="'+(k===kind)+'" data-kind="'+k+'">'+k+'₂</button>').join("");
+  const m=db.matrices[kind];
+  const head=m[0].map((_,j)=>'<th scope="col">'+(j+1)+'</th>').join("");
+  const body=m.map((row,i)=>'<tr><th scope="row">'+db.primes[i]+'</th>'+
+    row.map((key,j)=>{
+      const s=db.groups[key].status, desc=groupLabel(key)+", p = "+db.primes[i]+", f = "+(j+1)+", "+label(s);
+      return '<td><button class="'+s+'" title="'+esc(desc)+'" aria-label="'+esc(desc)+'" data-group="'+esc(key)+'">'+symbols[s]+'</button></td>';
+    }).join("")+'</tr>').join("");
+  view.innerHTML='<div class="tablewrap"><table class="matrix" aria-label="Prime by extension degree"><thead><tr><th>p ∖ f</th>'+head+'</tr></thead><tbody>'+body+'</tbody></table></div>'+
+    '<p class="small">In the projective family each fixed p admits infinitely many f, and each fixed f admits a positive-density set of primes. Neither result specifies an arbitrary pair.</p>';
+  select(selected.startsWith(kind+" 2 ")&&m.flat().includes(selected)?selected:kind+" 2 49");
+}
+function options(values,selected){
+  return values.map(v=>'<option '+(v===selected?'selected':'')+'>'+esc(v)+'</option>').join("");
+}
+function index(){
+  const established=db.simple.filter(k=>db.groups[k].status==="established").length;
+  heading("Group index",db.simple.length+" nonabelian simple groups have order at most 100 million. "+established+" have established records. The other "+(db.simple.length-established)+" rely on recent reports.");
+  tools.innerHTML='<select aria-label="Collection" id="list">'+options(["Seven updates","Simple ≤ 100M","All sporadics","Research leads","All displayed groups"],list)+'</select><input type="search" id="filter" aria-label="Search by group or alias" placeholder="Search groups…" value="'+esc(filter)+'">';
+  byId("list").onchange=e=>{list=e.target.value;filter="";index()};
+  byId("filter").oninput=e=>{filter=e.target.value;table()};
+  table();
+}
+function table(){
+  const keys=({"Seven updates":db.meta.historical,"Simple ≤ 100M":db.simple,"All sporadics":db.sporadic,
+    "Research leads":db.meta.watch.map(w=>w.group),"All displayed groups":Object.keys(db.groups)})[list];
+  const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
+  const rows=keys.filter(k=>[k,...db.groups[k].aliases].some(a=>clean(a).includes(clean(filter))));
+  const body=rows.map(k=>'<tr><td><button class="link" data-group="'+esc(k)+'">'+esc(groupLabel(k))+'</button></td><td>'+db.groups[k].order+'</td><td>'+badge(db.groups[k].status)+'</td></tr>').join("");
+  const note=list==="Seven updates"?"The seven entries in Zywina’s August 2025 list.":
+             list==="Research leads"?"Selected for review. No claim of minimality.":rows.length+" rows";
+  view.innerHTML='<p class="small">'+note+'</p><div class="tablewrap"><table><thead><tr><th>Group</th><th>Order</th><th>Evidence</th></tr></thead><tbody>'+body+'</tbody></table></div>';
+  if(rows.length)select(rows.includes(selected)?selected:rows[0]);else setDetail("No groups match this search.");
+}
+function families(){
+  heading("Family results","Browse the indexed rules and theorems with unspecified parameters. The list is selective.");
+  tools.innerHTML='<select id="family" aria-label="Family">'+options(Object.keys(db.families),family)+'</select>';
+  byId("family").onchange=e=>{family=e.target.value;families()};
+  const info=db.families[family];
+  const keys=info.ids;
+  const exact=keys.filter(k=>db.rules[k].when);
+  view.innerHTML='<h3>'+esc(info.title)+'</h3><p>'+esc(info.note)+'</p>'+
+    (exact.map(id=>rule(id,"",true)).join("")||'<p>No direct matching rules indexed for this family.</p>');
+  setDetail('<div class="label">Context only</div><p>These results cannot select individual cells.</p>'+
+    (keys.filter(k=>!db.rules[k].when).map(id=>rule(id)).join("")||"No additional entries."));
+}
+function timeline(){
+  heading("Recent results","Selected preprints and announcements, ordered by source posting or event date.");
+  tools.innerHTML="";
+  const latest=Object.values(db.rules).filter(r=>r.date).sort((a,b)=>b.date.localeCompare(a.date));
+  view.innerHTML=latest.map(r=>'<div class="label">'+esc(r.date)+'</div>'+rule(r.id)).join("");
+  setDetail('<h3>How to read the labels</h3><p><b>Established</b> denotes a result in the established literature. <b>Reported</b> marks a newer claim awaiting further review.</p><p>Publication, local computation and Lean coverage are separate. This index does not verify every proof.</p>');
+}
+function show(i){
+  mode=i;
+  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(Number(b.dataset.tab)===i)));
+  [matrix,index,families,timeline][i]();
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  if(b.hasAttribute("data-tab")) show(Number(b.dataset.tab));
+  if(b.dataset.kind){
+    const next=b.dataset.kind;
+    if(selected.startsWith(kind+" 2 ")) selected=selected.replace(kind,next);
+    kind=next;matrix();
+  }
+  if(b.dataset.group) select(b.dataset.group);
+});
+show(0);
+</script>
+</body>
+</html>

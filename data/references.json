@@ -1,0 +1,236 @@
+{
+  "jly": {
+    "authors": "Jensen, Ledet & Yui",
+    "title": "Generic Polynomials, introduction (2002)",
+    "url": "https://assets.cambridge.org/97805218/19985/excerpt/9780521819985_excerpt.pdf",
+    "publication": "published"
+  },
+  "mm": {
+    "authors": "Malle & Matzat",
+    "title": "Inverse Galois Theory, 2nd ed. (2018)",
+    "url": "https://link.springer.com/book/10.1007/978-3-662-55420-3",
+    "publication": "published"
+  },
+  "serre": {
+    "authors": "Serre",
+    "title": "Topics in Galois Theory, 2nd ed. (2008)",
+    "url": "https://www.routledge.com/Topics-in-Galois-Theory-2nd-Edition/Serre/p/book/9781568814124",
+    "publication": "published"
+  },
+  "sonn": {
+    "authors": "Sonn",
+    "title": "Groups of small order as Galois groups over Q (1989)",
+    "url": "https://projecteuclid.org/journals/rocky-mountain-journal-of-mathematics/volume-19/issue-3/Groups-of-small-order-as-Galois-groups-over-Q/10.1216/RMJ-1989-19-3-947.pdf",
+    "publication": "published"
+  },
+  "bayer": {
+    "authors": "Bayer",
+    "title": "Jean-Pierre Serre: An Overview of His Work",
+    "url": "https://abelprize.no/sites/default/files/2021-09/The%20Abel%20Prize%202003-2007%20The%20first%20years%202003_jean_pierre_serre.pdf",
+    "publication": "published"
+  },
+  "fl": {
+    "authors": "Fehm & Legrand",
+    "title": "A note on finite embedding problems with nilpotent kernel",
+    "url": "https://arxiv.org/abs/2011.07536v3",
+    "publication": "published"
+  },
+  "zy-prime": {
+    "authors": "Zywina",
+    "title": "The inverse Galois problem for PSL₂(Fₚ) (Duke, 2015)",
+    "url": "https://arxiv.org/abs/1303.3646",
+    "publication": "published"
+  },
+  "zy-mod": {
+    "authors": "Zywina",
+    "title": "Modular forms and some cases of the inverse Galois problem",
+    "url": "https://arxiv.org/abs/1508.07916",
+    "publication": "published"
+  },
+  "zy-orth": {
+    "authors": "Zywina",
+    "title": "The inverse Galois problem for orthogonal groups",
+    "url": "https://arxiv.org/abs/1409.1151",
+    "publication": "manuscript"
+  },
+  "zy-list": {
+    "authors": "Zywina",
+    "title": "Inverse Galois problem for small simple groups (August 2025)",
+    "url": "https://davidzywina.github.io/papers/smallGalois.pdf",
+    "publication": "note"
+  },
+  "dv": {
+    "authors": "Dieulefait & Vila",
+    "title": "Projective linear groups as Galois groups over Q via modular representations (2000)",
+    "url": "https://doi.org/10.1006/jsco.1999.0383",
+    "publication": "published"
+  },
+  "dfv": {
+    "authors": "Dieulefait, Florit & Vila",
+    "title": "Seven Small Simple Groups Not Previously Known to Be Galois Over Q (2022)",
+    "url": "https://doi.org/10.3390/math10122048",
+    "publication": "published"
+  },
+  "wiese": {
+    "authors": "Wiese",
+    "title": "On projective linear groups over finite fields as Galois groups over the rational numbers",
+    "url": "https://arxiv.org/abs/math/0606732",
+    "publication": "published"
+  },
+  "dw": {
+    "authors": "Dieulefait & Wiese",
+    "title": "On modular forms and the inverse Galois problem",
+    "url": "https://arxiv.org/abs/0905.1288",
+    "publication": "published"
+  },
+  "maeda": {
+    "authors": "Wiese",
+    "title": "An application of Maeda’s conjecture to the inverse Galois problem",
+    "url": "https://arxiv.org/abs/1210.7157",
+    "publication": "published"
+  },
+  "kls1": {
+    "authors": "Khare, Larsen & Savin",
+    "title": "Functoriality and the inverse Galois problem",
+    "url": "https://arxiv.org/abs/math/0610860",
+    "publication": "published"
+  },
+  "kls2": {
+    "authors": "Khare, Larsen & Savin",
+    "title": "Functoriality and the inverse Galois problem II: groups of type Bₙ and G₂",
+    "url": "https://arxiv.org/abs/0807.0861",
+    "publication": "published"
+  },
+  "adsw": {
+    "authors": "Arias-de-Reyna, Dieulefait, Shin & Wiese",
+    "title": "Compatible systems of symplectic Galois representations and the inverse Galois problem III",
+    "url": "https://arxiv.org/abs/1308.2192",
+    "publication": "published"
+  },
+  "zenteno": {
+    "authors": "Zenteno",
+    "title": "Automorphic Galois representations and the inverse Galois problem for certain groups of type Dₘ",
+    "url": "https://arxiv.org/abs/1911.02141",
+    "publication": "published"
+  },
+  "gm": {
+    "authors": "Guralnick & Malle",
+    "title": "Rational rigidity for E₈(p)",
+    "url": "https://arxiv.org/abs/1207.1464",
+    "publication": "published"
+  },
+  "gly": {
+    "authors": "Guralnick, Lübeck & Yu",
+    "title": "Rational rigidity for F₄(p)",
+    "url": "https://arxiv.org/abs/1511.06871",
+    "publication": "published"
+  },
+  "dgc": {
+    "authors": "Demeio & Gvirtz-Chen",
+    "title": "Galois realisations of PSL₂(Fₚ²) via non-unirational Hilbert irreducibility",
+    "url": "https://arxiv.org/abs/2512.23615v1",
+    "publication": "preprint"
+  },
+  "demeio": {
+    "authors": "Demeio",
+    "title": "Solvable descent and the Grunwald problem for solvable groups",
+    "url": "https://arxiv.org/abs/2604.18099v2",
+    "publication": "preprint"
+  },
+  "nesterov": {
+    "authors": "Nesterov",
+    "title": "Simple Lie groups of type Aₙ as Galois groups over Q",
+    "url": "https://arxiv.org/abs/2604.27402v1",
+    "publication": "preprint"
+  },
+  "igp24": {
+    "authors": "Paderborn University",
+    "title": "IGP24 competition report",
+    "url": "https://math.uni-paderborn.de/en/news-item/deutsche-mathematiker-setzen-sich-in-internationalem-wettbewerb-gegen-ki-durch-2",
+    "publication": "announcement"
+  },
+  "mathieu": {
+    "authors": "Huang, Jackson, Lee, Poonen, Pries & Zhang",
+    "title": "The Mathieu group M₂₃ is a Galois group over ℚ",
+    "url": "https://arxiv.org/abs/2608.08538v2",
+    "publication": "preprint"
+  },
+  "karabiyik": {
+    "authors": "Karabiyik",
+    "title": "The groups SL₂(F₁₃) and SL₂(F₁₉) are Galois over ℚ",
+    "url": "https://arxiv.org/abs/2609.03946v1",
+    "publication": "preprint"
+  },
+  "biallas": {
+    "authors": "Biallas",
+    "title": "A regular realization of the Suzuki group Sz(8) over Q",
+    "url": "https://doi.org/10.5281/zenodo.22730384",
+    "publication": "preprint"
+  },
+  "u34": {
+    "authors": "Shaska",
+    "title": "The unitary group U₃(4) as a Galois group over ℚ",
+    "url": "https://arxiv.org/abs/2611.20383v1",
+    "publication": "preprint"
+  },
+  "l38": {
+    "authors": "Shaska",
+    "title": "Realization of L₃(8) as a Galois group over ℚ",
+    "url": "https://arxiv.org/abs/2612.00708v1",
+    "publication": "preprint"
+  },
+  "u389": {
+    "authors": "Shaska",
+    "title": "Galois realizations of U₃(8) and U₃(9) over ℚ",
+    "url": "https://arxiv.org/abs/2612.03027v1",
+    "publication": "preprint"
+  },
+  "jaswal": {
+    "authors": "Jaswal",
+    "title": "Suzuki groups as Galois groups over ℚ (6 December 2026)",
+    "url": "https://manvirjaswal.github.io/papers/suzuki-galois/jaswal-suzuki-galois.pdf",
+    "publication": "preprint"
+  },
+  "bornstein": {
+    "authors": "Bornstein",
+    "title": "A level-463 Hecke eigensystem and a proposed PSL₃(F₁₂₈)-extension of ℚ",
+    "url": "https://hexagonmath.org/2612.00948v1",
+    "publication": "preprint"
+  },
+  "mo": {
+    "authors": "König and respondents",
+    "title": "What is the smallest group not known to be a Galois group over ℚ?",
+    "url": "https://mathoverflow.net/questions/443186",
+    "publication": "discussion"
+  },
+  "atlas": {
+    "authors": "Wilson et al.",
+    "title": "ATLAS of Finite Group Representations",
+    "url": "https://brauer.maths.qmul.ac.uk/Atlas/",
+    "publication": "database"
+  },
+  "gap": {
+    "authors": "The GAP Group",
+    "title": "GAP reference manual, groups",
+    "url": "https://docs.gap-system.org/doc/ref/chap39_mj.html",
+    "publication": "database"
+  },
+  "dv3": {
+    "authors": "Dieulefait & Vila",
+    "title": "On the images of modular and geometric three-dimensional Galois representations (2004)",
+    "url": "https://doi.org/10.1353/ajm.2004.0009",
+    "publication": "published"
+  },
+  "wiese-thesis": {
+    "authors": "Wiese",
+    "title": "Modular Forms of Weight One over Finite Fields (Leiden thesis, 2005)",
+    "url": "https://math.uni.lu/~wiese/thesis/Thesis.pdf#page=85",
+    "publication": "published"
+  },
+  "wiese-table": {
+    "authors": "Wiese",
+    "title": "Groups of the form SL₂ over binary fields as Galois groups over ℚ (2004)",
+    "url": "https://math.uni.lu/~wiese/research/galois/GroupTable.pdf",
+    "publication": "database"
+  }
+}

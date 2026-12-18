@@ -1,0 +1,470 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Inverse Galois Atlas data by file stem",
+  "$defs": {
+    "condition": {
+      "oneOf": [
+        {
+          "type": "integer",
+          "minimum": 1
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        {
+          "type": "object",
+          "properties": {
+            "min": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "max": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "multiple": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "mod": {
+              "type": "integer",
+              "minimum": 2
+            },
+            "residues": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "except": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "nonresidue": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "additionalProperties": false,
+          "minProperties": 1,
+          "dependentRequired": {
+            "residues": [
+              "mod"
+            ],
+            "except": [
+              "mod"
+            ]
+          },
+          "if": {
+            "required": [
+              "mod"
+            ]
+          },
+          "then": {
+            "oneOf": [
+              {
+                "required": [
+                  "residues"
+                ]
+              },
+              {
+                "required": [
+                  "except"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "required": [
+    "families",
+    "references",
+    "sporadic",
+    "results",
+    "snapshot",
+    "m23"
+  ],
+  "properties": {
+    "families": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "kind",
+          "title",
+          "note"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "degree",
+              "linear",
+              "classical",
+              "exceptional",
+              "special",
+              "solvable",
+              "structural"
+            ]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "note": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "references": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "authors",
+          "title",
+          "url",
+          "publication"
+        ],
+        "properties": {
+          "authors": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://[^ ]+$"
+          },
+          "publication": {
+            "enum": [
+              "preprint",
+              "published",
+              "manuscript",
+              "note",
+              "announcement",
+              "discussion",
+              "database"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "sporadic": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "results": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "family",
+          "source",
+          "locator",
+          "statement",
+          "math",
+          "properties",
+          "lean",
+          "computation"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*$"
+          },
+          "family": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "math": {
+            "enum": [
+              "established",
+              "reported",
+              "conditional"
+            ]
+          },
+          "properties": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "ordinary",
+                "totally-real",
+                "regular",
+                "polynomial",
+                "restricted",
+                "independent"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true,
+            "contains": {
+              "const": "ordinary"
+            }
+          },
+          "lean": {
+            "enum": [
+              "untracked",
+              "external",
+              "GaloisAtlas.realizable_abelian"
+            ]
+          },
+          "computation": {
+            "enum": [
+              "unchecked",
+              "local-factorizations"
+            ]
+          },
+          "when": {
+            "type": "object",
+            "required": [],
+            "properties": {
+              "d": {
+                "$ref": "#/$defs/condition"
+              },
+              "q": {
+                "$ref": "#/$defs/condition"
+              },
+              "p": {
+                "$ref": "#/$defs/condition"
+              },
+              "f": {
+                "$ref": "#/$defs/condition"
+              },
+              "order": {
+                "$ref": "#/$defs/condition"
+              },
+              "name": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "additionalProperties": false
+          },
+          "quantifiers": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "kind",
+                "bind"
+              ],
+              "properties": {
+                "kind": {
+                  "enum": [
+                    "forall",
+                    "exists",
+                    "infinitely-many",
+                    "positive-density",
+                    "density-one"
+                  ]
+                },
+                "bind": {
+                  "enum": [
+                    "p",
+                    "f",
+                    "d",
+                    "ell",
+                    "t",
+                    "m",
+                    "problem",
+                    "transitive-24"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "see_also": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "date": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}(-\\d{2})?$"
+          }
+        },
+        "additionalProperties": false,
+        "oneOf": [
+          {
+            "required": [
+              "when"
+            ]
+          },
+          {
+            "required": [
+              "quantifiers"
+            ]
+          }
+        ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "snapshot": {
+      "type": "object",
+      "required": [
+        "base",
+        "reviewed",
+        "historical_source",
+        "historical_bound",
+        "historical",
+        "watch",
+        "smallgroups"
+      ],
+      "properties": {
+        "base": {
+          "const": "Q"
+        },
+        "reviewed": {
+          "type": "string",
+          "format": "date"
+        },
+        "historical_source": {
+          "type": "string",
+          "minLength": 1
+        },
+        "historical_bound": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "historical": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "watch": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "group",
+              "source",
+              "note"
+            ],
+            "properties": {
+              "group": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "smallgroups": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "m23": {
+      "type": "object",
+      "required": [
+        "result",
+        "coefficients"
+      ],
+      "properties": {
+        "result": {
+          "const": "m23"
+        },
+        "coefficients": {
+          "type": "array",
+          "minItems": 24,
+          "maxItems": 24,
+          "items": {
+            "type": "integer"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

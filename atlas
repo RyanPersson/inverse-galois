@@ -1,0 +1,160 @@
+#!/usr/bin/env python3
+"""Look up finite-group realizations over Q."""
+
+import argparse
+import json
+from collections import Counter
+
+from atlaslib.catalog import Atlas
+
+
+def parser():
+    p = argparse.ArgumentParser(description=__doc__)
+    sub = p.add_subparsers(dest="cmd", required=True)
+    for name, help_text in [
+        ("status", "evidence for a group, e.g. PSL 2 49"),
+        ("references", "source links for a group"),
+        ("reductions", "isomorphisms and possible central lifts"),
+    ]:
+        sp = sub.add_parser(name, help=help_text)
+        sp.add_argument("group", nargs="+")
+        sp.add_argument("--json", action="store_true")
+    sp = sub.add_parser("family", aliases=["coverage"], help="list pointwise rules and context")
+    sp.add_argument("key")
+    sp.add_argument("--dimension", type=int)
+    sp.add_argument("--json", action="store_true")
+    for name, msg in [
+        ("simple", "nonabelian simple groups up to a bound ≤ 10^8"),
+        ("unresolved", "research leads only, never a list of proven open cases"),
+    ]:
+        sp = sub.add_parser(name, help=msg)
+        sp.add_argument("--max-order", type=int, default=10**8)
+        sp.add_argument("--json", action="store_true")
+        if name == "unresolved":
+            sp.add_argument(
+                "--simple",
+                action="store_true",
+                help="restrict to the audited nonabelian simple groups",
+            )
+            sp.add_argument(
+                "--include-reports",
+                action="store_true",
+                help="show rows covered only by reported realizations",
+            )
+    sub.add_parser("verify", help="check schema and cross-references")
+    sp = sub.add_parser("dashboard", help="regenerate the offline dashboard")
+    sp.add_argument("--check", action="store_true", help="fail if generation would change the file")
+    return p
+
+
+def evidence(db, rows):
+    for r in rows:
+        ref = db.references[r["source"]]
+        print(f"  {r['id']} [{r['math']}] {r['statement']}")
+        if "via" in r:
+            print(f"    {r['via']} · Lean {r['lean']} · computation {r['computation']}")
+        else:
+            print("    " + json.dumps(r.get("when", r.get("quantifiers")), ensure_ascii=False))
+        print(f"    {ref['authors']}, {r['locator']} ({ref['publication']})  {ref['url']}")
+
+
+def main(args, db):
+    cmd = args.cmd
+    if cmd == "verify":
+        from atlaslib.verify import verify
+
+        return print("Validated", verify(db))
+    if cmd == "dashboard":
+        from atlaslib.dashboard import generate
+
+        return generate(db, args.check)
+    if cmd in ("family", "coverage"):
+        data = db.family(args.key, args.dimension)
+        if not args.json:
+            print(data["title"], "—", data["note"])
+            for key, title in [("when", "Pointwise rules"), ("quantifiers", "Context only")]:
+                print(title)
+                evidence(db, [r for r in data["results"] if key in r])
+            if not data["results"]:
+                print("No family-specific results indexed. See STATUS.md for scope.")
+            return
+    elif cmd in ("unresolved", "simple"):
+        if args.max_order < 1:
+            raise ValueError("order bound must be positive")
+        if cmd == "simple" or args.simple:
+            data = db.simple(args.max_order)
+            scope = "Nonabelian simple groups"
+            if cmd == "unresolved":
+                allowed = {"unknown", "conditional"}
+                if args.include_reports:
+                    allowed.add("reported")
+                data = [g for g in data if g["status"] in allowed]
+        else:
+            scope = "Selected leads only, no exhaustive nonsimple search"
+            data = []
+            for w in db.snapshot["watch"]:
+                row = db.status(w["group"])
+                if row["size"] <= args.max_order and (
+                    row["status"] in ("unknown", "conditional")
+                    or (args.include_reports and row["status"] == "reported")
+                ):
+                    data.append(dict(**row, note=w["note"], source=w["source"]))
+        if not args.json:
+            print(scope, "· order ≤", args.max_order)
+            if cmd == "unresolved":
+                print("These are review candidates. A missing record gives no proof of openness.")
+            for g in data:
+                print(f"{g['size']:>12,}   {g['group']:<16} {g['status']}")
+                if "note" in g:
+                    print("  ", g["note"], db.references[g["source"]]["url"])
+            print(len(data), "rows", dict(Counter(g["status"] for g in data)))
+            return
+    else:
+        query = " ".join(args.group)
+        data = db.status(query)
+        if cmd == "references":
+            keys = {key for r in data["evidence"] for key in [r["source"], *r.get("see_also", [])]}
+            data = {k: db.references[k] for k in sorted(keys)}
+            if not args.json:
+                for v in data.values():
+                    print(v["authors"], "—", v["title"], v["url"])
+                if not data:
+                    print("No matching pointwise references.")
+                return
+        else:
+            g = db.parse(query)
+            if cmd == "reductions" and g.family in {"SL", "PSL"}:
+                from math import gcd
+
+                z = gcd(g.d, g.q - 1)
+                data["center_order"] = z
+                data["sequence"] = f"1 → C{z} → SL({g.d},{g.q}) → PSL({g.d},{g.q}) → 1"
+                data["projective"] = db.status(f"PSL {g.d} {g.p}^{g.f}")["status"]
+            if not args.json:
+                print(data["group"], "over ℚ —", data["status"])
+                if g.size is not None:
+                    print(f"Order {g.size:,}", f"· p = {g.p}, f = {g.f}" if g.p else "")
+                if data["smallgroup"]:
+                    print("SmallGroup", data["smallgroup"])
+                if data["aliases"]:
+                    print("Aliases:", ", ".join(data["aliases"]))
+                if "sequence" in data:
+                    print(data["sequence"], "· projective group", data["projective"])
+                    print(
+                        "A proper lift is required."
+                        if data["center_order"] > 1
+                        else "The central kernel is trivial."
+                    )
+                evidence(db, data["evidence"])
+                if not data["evidence"]:
+                    print("No matching pointwise rule. The case may already be known.")
+                return
+    print(json.dumps(data, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    p = parser()
+    try:
+        main(p.parse_args(), Atlas())
+    except (ValueError, OSError) as exc:
+        p.error(str(exc))

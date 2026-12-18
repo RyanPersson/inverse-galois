@@ -1,0 +1,2044 @@
+[
+  {
+    "id": "small-order",
+    "family": "all",
+    "source": "sonn",
+    "locator": "Theorem 1",
+    "statement": "Every finite group of order strictly below 672 occurs over ℚ.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "order": {
+        "max": 671
+      }
+    }
+  },
+  {
+    "id": "shafarevich",
+    "family": "solvable",
+    "source": "jly",
+    "locator": "Theorem 0.2.4 and preceding paragraph",
+    "statement": "Every finite solvable group occurs over ℚ. This includes p-groups, nilpotent and supersolvable groups.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "external",
+    "computation": "unchecked",
+    "when": {},
+    "see_also": [
+      "fl"
+    ]
+  },
+  {
+    "id": "abelian",
+    "family": "abelian",
+    "source": "jly",
+    "locator": "§0.2, Theorem 0.2.4, with cyclotomic proof in GaloisAtlas.Abelian",
+    "statement": "Every finite abelian group is a quotient of the Galois group of a cyclotomic field.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "GaloisAtlas.realizable_abelian",
+    "computation": "unchecked",
+    "when": {}
+  },
+  {
+    "id": "hilbert-alternating",
+    "family": "A",
+    "source": "jly",
+    "locator": "Theorem 0.2.1",
+    "statement": "Hilbert realizes the alternating groups in every positive degree.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "external",
+    "computation": "unchecked",
+    "when": {},
+    "see_also": [
+      "serre"
+    ]
+  },
+  {
+    "id": "hilbert-symmetric",
+    "family": "S",
+    "source": "jly",
+    "locator": "Theorem 0.2.1",
+    "statement": "Hilbert realizes the symmetric groups in every positive degree.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "external",
+    "computation": "unchecked",
+    "when": {},
+    "see_also": [
+      "serre"
+    ]
+  },
+  {
+    "id": "mestre",
+    "family": "2.A",
+    "source": "bayer",
+    "locator": "§12.0.2, pp. 60–61",
+    "statement": "Mestre gives regular realizations of the double covers of Aₙ for n ≥ 4.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": {
+        "min": 4
+      }
+    },
+    "see_also": [
+      "serre"
+    ]
+  },
+  {
+    "id": "sporadic-25",
+    "family": "sporadic",
+    "source": "mm",
+    "locator": "II §9, see also Huang et al. §1.3 and footnote 1",
+    "statement": "Regular realizations for the 25 sporadics other than M₂₃, including the corrected Baby Monster case.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "name": [
+        "M11",
+        "M12",
+        "M22",
+        "M24",
+        "J1",
+        "J2",
+        "J3",
+        "J4",
+        "HS",
+        "McL",
+        "He",
+        "Ru",
+        "Suz",
+        "ON",
+        "Co1",
+        "Co2",
+        "Co3",
+        "Fi22",
+        "Fi23",
+        "Fi24'",
+        "HN",
+        "Ly",
+        "Th",
+        "B",
+        "M"
+      ]
+    },
+    "see_also": [
+      "mathieu"
+    ]
+  },
+  {
+    "id": "m23",
+    "family": "sporadic",
+    "source": "mathieu",
+    "locator": "Theorems 1.1, 1.3, Example 1.2 and Corollary 1.5",
+    "statement": "A regular cover and an explicit degree-23 polynomial over ℚ, unramified outside 2, 3 and 23.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "regular",
+      "polynomial",
+      "restricted",
+      "independent"
+    ],
+    "lean": "untracked",
+    "computation": "local-factorizations",
+    "when": {
+      "name": [
+        "M23"
+      ]
+    },
+    "date": "2026-08-09"
+  },
+  {
+    "id": "prime",
+    "family": "PSL",
+    "source": "zy-prime",
+    "locator": "Theorem 1.1",
+    "statement": "PSL₂(Fₚ) occurs over ℚ for every prime p ≥ 5.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "p": {
+        "min": 5
+      },
+      "f": 1
+    },
+    "see_also": [
+      "zy-mod"
+    ]
+  },
+  {
+    "id": "prime-regular",
+    "family": "PSL",
+    "source": "dgc",
+    "locator": "p. 1, review of Shih and Malle",
+    "statement": "A regular realization if at least one of 2, 3, 5, 7 is a quadratic nonresidue modulo p.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "f": 1,
+      "p": {
+        "min": 5,
+        "nonresidue": [
+          2,
+          3,
+          5,
+          7
+        ]
+      }
+    },
+    "see_also": [
+      "jly"
+    ]
+  },
+  {
+    "id": "dv-square-a",
+    "family": "PSL",
+    "source": "dv",
+    "locator": "Theorem 3.1(a)",
+    "statement": "Square fields for p ≥ 5 with p outside ±1 modulo 120.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "f": 2,
+      "p": {
+        "min": 5,
+        "mod": 120,
+        "except": [
+          1,
+          119
+        ]
+      }
+    },
+    "see_also": [
+      "zy-mod"
+    ]
+  },
+  {
+    "id": "dv-square-b",
+    "family": "PSL",
+    "source": "dv",
+    "locator": "Theorem 3.1(b)",
+    "statement": "Square fields for p ≥ 5 with p outside ±1, ±4 modulo 17.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "f": 2,
+      "p": {
+        "min": 5,
+        "mod": 17,
+        "except": [
+          1,
+          4,
+          13,
+          16
+        ]
+      }
+    },
+    "see_also": [
+      "zy-mod"
+    ]
+  },
+  {
+    "id": "dv-square-c",
+    "family": "PSL",
+    "source": "dv",
+    "locator": "Theorem 3.1(c)",
+    "statement": "Square fields for p ≥ 5 with one of 7, 11, 13, 19 a nonsquare modulo p.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "f": 2,
+      "p": {
+        "min": 5,
+        "nonresidue": [
+          7,
+          11,
+          13,
+          19
+        ]
+      }
+    },
+    "see_also": [
+      "zy-mod"
+    ]
+  },
+  {
+    "id": "ternary-four",
+    "family": "PSL",
+    "source": "dfv",
+    "locator": "Theorem 6",
+    "statement": "PSL₂(81) occurs over ℚ.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "q": 81,
+      "d": 2
+    },
+    "see_also": [
+      "zy-list"
+    ]
+  },
+  {
+    "id": "square-bound",
+    "family": "PSL",
+    "source": "dv",
+    "locator": "Theorem 3.2",
+    "statement": "All primes p < 5,000,000 give ordinary realizations of PSL₂(p²).",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "f": 2,
+      "p": {
+        "max": 4999999
+      }
+    },
+    "see_also": [
+      "zy-mod"
+    ]
+  },
+  {
+    "id": "square-regular",
+    "family": "PSL",
+    "source": "dgc",
+    "locator": "Theorem 1 and footnote 1",
+    "statement": "PSL₂(Fₚ²) is regular if (ℓ/p) = −1 for some prime ℓ ≤ 41 other than 31, using the Kronecker symbol.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "f": 2,
+      "p": {
+        "nonresidue": [
+          2,
+          3,
+          5,
+          7,
+          11,
+          13,
+          17,
+          19,
+          23,
+          29,
+          37,
+          41
+        ]
+      }
+    },
+    "date": "2025-12-29"
+  },
+  {
+    "id": "square-nesterov",
+    "family": "PSL",
+    "source": "nesterov",
+    "locator": "Theorem 1, second example on p. 2",
+    "statement": "The explicit example covers dimension 2 and p ≡ −1 mod 5. See the notation caveat in STATUS.md.",
+    "math": "reported",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "f": 2,
+      "p": {
+        "mod": 5,
+        "residues": [
+          4
+        ]
+      }
+    },
+    "date": "2026-04-30"
+  },
+  {
+    "id": "cube",
+    "family": "PSL",
+    "source": "zy-mod",
+    "locator": "Theorem 1.6",
+    "statement": "Odd p congruent to ±2, ±3, ±4 or ±6 modulo 13 give PSL₂(Fₚ³).",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "f": 3,
+      "p": {
+        "min": 3,
+        "mod": 13,
+        "residues": [
+          2,
+          3,
+          4,
+          6,
+          7,
+          9,
+          10,
+          11
+        ]
+      }
+    }
+  },
+  {
+    "id": "fourth-mod-5",
+    "family": "PSL",
+    "source": "dv",
+    "locator": "Theorem 3.3",
+    "statement": "Fourth powers with p congruent to 2 or 3 mod 5.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "f": 4,
+      "p": {
+        "mod": 5,
+        "residues": [
+          2,
+          3
+        ],
+        "min": 5
+      }
+    },
+    "see_also": [
+      "zy-mod"
+    ]
+  },
+  {
+    "id": "fourth-mod-17",
+    "family": "PSL",
+    "source": "dv",
+    "locator": "Theorem 3.3",
+    "statement": "Fourth powers with p congruent to ±3, ±5, ±6 or ±7 mod 17.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "f": 4,
+      "p": {
+        "mod": 17,
+        "residues": [
+          3,
+          5,
+          6,
+          7,
+          10,
+          11,
+          12,
+          14
+        ],
+        "min": 5
+      }
+    },
+    "see_also": [
+      "zy-mod"
+    ]
+  },
+  {
+    "id": "binary",
+    "family": "PSL",
+    "source": "wiese-thesis",
+    "locator": "Theorem 5.1.1, p. 73",
+    "statement": "SL₂(2ᶠ) = PSL₂(2ᶠ) occurs for every f from 1 through 77.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "p": 2,
+      "f": {
+        "min": 1,
+        "max": 77
+      }
+    },
+    "see_also": [
+      "wiese-table",
+      "zy-list"
+    ]
+  },
+  {
+    "id": "binary-table",
+    "family": "PSL",
+    "source": "wiese-table",
+    "locator": "Table entries above degree 77, pp. 11–13",
+    "statement": "Further binary fields from the computed modular images, for individual degrees through 127.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "p": 2,
+      "f": [
+        79,
+        80,
+        81,
+        82,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90,
+        91,
+        92,
+        93,
+        95,
+        96,
+        97,
+        99,
+        101,
+        105,
+        122,
+        127
+      ]
+    },
+    "see_also": [
+      "wiese-thesis"
+    ]
+  },
+  {
+    "id": "dfv-2",
+    "family": "PSL",
+    "source": "dfv",
+    "locator": "Theorem 5",
+    "statement": "PSL₂(q) for q = 27, 125, 243 and 343.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "q": [
+        27,
+        243,
+        125,
+        343
+      ]
+    },
+    "see_also": [
+      "zy-list"
+    ]
+  },
+  {
+    "id": "dfv-3",
+    "family": "PSL",
+    "source": "dfv",
+    "locator": "Theorem 9",
+    "statement": "The linear group PSL₃(7).",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 3,
+      "q": 7
+    },
+    "see_also": [
+      "zy-list"
+    ]
+  },
+  {
+    "id": "dfv-u",
+    "family": "PSU",
+    "source": "dfv",
+    "locator": "Theorem 8",
+    "statement": "The unitary group PSU₃(5).",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 3,
+      "q": 5
+    },
+    "see_also": [
+      "zy-list"
+    ]
+  },
+  {
+    "id": "dv3-sl",
+    "family": "SL",
+    "source": "dv3",
+    "locator": "Corollary 7.3",
+    "statement": "SL₃(p) unramified outside 2 and p for p > 5 congruent to 1 mod 4 but not 1 mod 64.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 3,
+      "f": 1,
+      "p": {
+        "min": 7,
+        "mod": 64,
+        "residues": [
+          5,
+          9,
+          13,
+          17,
+          21,
+          25,
+          29,
+          33,
+          37,
+          41,
+          45,
+          49,
+          53,
+          57,
+          61
+        ]
+      }
+    }
+  },
+  {
+    "id": "dv3-psl",
+    "family": "PSL",
+    "source": "dv3",
+    "locator": "Remark after Corollary 7.3, citing Thompson",
+    "statement": "PSL₃(p) for primes congruent to 1 mod 4, by rigidity.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 3,
+      "f": 1,
+      "p": {
+        "mod": 4,
+        "residues": [
+          1
+        ]
+      }
+    }
+  },
+  {
+    "id": "dv3-psu",
+    "family": "PSU",
+    "source": "dv3",
+    "locator": "Theorem 7.4 and Corollary 7.5",
+    "statement": "PSU₃(p) unramified outside 2 and p for p > 3 congruent to 3 mod 4 but not −1 mod 32.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 3,
+      "f": 1,
+      "p": {
+        "min": 5,
+        "mod": 32,
+        "residues": [
+          3,
+          7,
+          11,
+          15,
+          19,
+          23,
+          27
+        ]
+      }
+    }
+  },
+  {
+    "id": "dv3-unitary-quotient",
+    "family": "PSU",
+    "source": "dv3",
+    "locator": "Remark after Corollary 7.5, citing Malle, then central quotient",
+    "statement": "A realization of SU₃(p) yields PSU₃(p) for p > 3 congruent to 3 mod 4.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 3,
+      "f": 1,
+      "p": {
+        "min": 5,
+        "mod": 4,
+        "residues": [
+          3
+        ]
+      }
+    }
+  },
+  {
+    "id": "sl-classical",
+    "family": "SL",
+    "source": "karabiyik",
+    "locator": "§1.1, historical review of Mestre and Klüners",
+    "statement": "The primes 5, 7 and 11 admit regular realizations, including an unconditional construction for 11.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "q": [
+        5,
+        7,
+        11
+      ]
+    }
+  },
+  {
+    "id": "sl-lifts",
+    "family": "SL",
+    "source": "karabiyik",
+    "locator": "Theorems 1.1–1.2 and §2.5",
+    "statement": "Totally real SL₂(13) and SL₂(19) lifts. The degree-14 and degree-20 polynomials first realize the projective groups.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "totally-real"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "q": [
+        13,
+        19
+      ]
+    },
+    "date": "2026-09-03"
+  },
+  {
+    "id": "sl-stems",
+    "family": "PSL",
+    "source": "karabiyik",
+    "locator": "Theorem 1.2, Example 1.3 and Appendix B",
+    "statement": "Totally real projective stem fields with solvable central lifting problem.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "totally-real",
+      "polynomial"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "q": [
+        13,
+        19
+      ]
+    }
+  },
+  {
+    "id": "list-psl3",
+    "family": "PSL",
+    "source": "zy-list",
+    "locator": "pp. 1–2, Rei99, Shi03",
+    "statement": "Recorded cases for PSL3 with q in {3, 5, 9}.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 3,
+      "q": [
+        3,
+        5,
+        9
+      ]
+    }
+  },
+  {
+    "id": "list-psl4",
+    "family": "PSL",
+    "source": "zy-list",
+    "locator": "pp. 1–2, Rei99",
+    "statement": "Recorded cases for PSL4 with q in {3}.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 4,
+      "q": [
+        3
+      ]
+    }
+  },
+  {
+    "id": "list-psl5",
+    "family": "PSL",
+    "source": "zy-list",
+    "locator": "pp. 1–2, Kön17",
+    "statement": "Recorded cases for PSL5 with q in {2}.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 5,
+      "q": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "list-psu3",
+    "family": "PSU",
+    "source": "zy-list",
+    "locator": "pp. 1–2, Rei99, Mal90",
+    "statement": "Recorded cases for PSU3 with q in {3, 7, 11}.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 3,
+      "q": [
+        3,
+        7,
+        11
+      ]
+    }
+  },
+  {
+    "id": "list-psu4",
+    "family": "PSU",
+    "source": "zy-list",
+    "locator": "pp. 1–2, Rei99, Shi03",
+    "statement": "Recorded cases for PSU4 with q in {2, 3}.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 4,
+      "q": [
+        2,
+        3
+      ]
+    }
+  },
+  {
+    "id": "list-psu5",
+    "family": "PSU",
+    "source": "zy-list",
+    "locator": "pp. 1–2, Shi03",
+    "statement": "Recorded cases for PSU5 with q in {2}.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 5,
+      "q": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "list-psp4",
+    "family": "PSp",
+    "source": "zy-list",
+    "locator": "pp. 1–2, Rei99, Shi03",
+    "statement": "Recorded cases for PSp4 with q in {3, 4}.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 4,
+      "q": [
+        3,
+        4
+      ]
+    }
+  },
+  {
+    "id": "list-psp6",
+    "family": "PSp",
+    "source": "zy-list",
+    "locator": "pp. 1–2, Rei99",
+    "statement": "Recorded cases for PSp6 with q in {2}.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 6,
+      "q": [
+        2
+      ]
+    }
+  },
+  {
+    "id": "l34",
+    "family": "PSL",
+    "source": "zy-list",
+    "locator": "§1, p. 2",
+    "statement": "A degree-21 specialization of Malle’s family gives PSL₃(4).",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "polynomial"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 3,
+      "q": 4
+    }
+  },
+  {
+    "id": "tits",
+    "family": "Tits",
+    "source": "zy-list",
+    "locator": "p. 2, Shi03",
+    "statement": "Shiina realizes the Tits group ²F₄(2)′.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {}
+  },
+  {
+    "id": "g23",
+    "family": "G2",
+    "source": "zy-list",
+    "locator": "p. 1, MM99 II §8.1",
+    "statement": "The small characteristic case G₂(3).",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "q": 3
+    }
+  },
+  {
+    "id": "orth-odd",
+    "family": "Omega",
+    "source": "zy-orth",
+    "locator": "Theorem 1.1(i)",
+    "statement": "Odd dimensions ≥ 5 over prime fields of characteristic ≥ 5.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": {
+        "min": 5
+      },
+      "p": {
+        "min": 5
+      },
+      "f": 1
+    }
+  },
+  {
+    "id": "orth-plus-nonsquare",
+    "family": "POmega+",
+    "source": "zy-orth",
+    "locator": "Theorem 1.1(iv)",
+    "statement": "Both even orthogonal signs when one of 2, 3, 5, 7 is a nonsquare.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "p": {
+        "min": 5,
+        "nonresidue": [
+          2,
+          3,
+          5,
+          7
+        ]
+      },
+      "f": 1
+    }
+  },
+  {
+    "id": "orth-plus",
+    "family": "POmega+",
+    "source": "zy-orth",
+    "locator": "Theorem 1.1(ii)–(iii)",
+    "statement": "The discriminant-square case in even dimension.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "f": 1,
+      "p": {
+        "min": 5,
+        "mod": 4,
+        "residues": [
+          1
+        ]
+      }
+    }
+  },
+  {
+    "id": "orth-minus-nonsquare",
+    "family": "POmega-",
+    "source": "zy-orth",
+    "locator": "Theorem 1.1(iv)",
+    "statement": "Both even orthogonal signs when one of 2, 3, 5, 7 is a nonsquare.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "p": {
+        "min": 5,
+        "nonresidue": [
+          2,
+          3,
+          5,
+          7
+        ]
+      },
+      "f": 1
+    }
+  },
+  {
+    "id": "orth-minus",
+    "family": "POmega-",
+    "source": "zy-orth",
+    "locator": "Theorem 1.1(ii)–(iii)",
+    "statement": "The discriminant-square case in even dimension.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "f": 1,
+      "p": {
+        "min": 5,
+        "mod": 4,
+        "residues": [
+          3
+        ]
+      },
+      "d": {
+        "mod": 4,
+        "residues": [
+          2
+        ]
+      }
+    }
+  },
+  {
+    "id": "orth-four",
+    "family": "POmega+",
+    "source": "zy-orth",
+    "locator": "Theorem 1.1(ii)",
+    "statement": "Plus type in dimensions divisible by 4.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": {
+        "multiple": 4
+      },
+      "p": {
+        "min": 5
+      },
+      "f": 1
+    }
+  },
+  {
+    "id": "symplectic-four",
+    "family": "PSp",
+    "source": "zy-orth",
+    "locator": "Corollary 1.3(i)",
+    "statement": "PSp₄(p) for primes p ≥ 5.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 4,
+      "p": {
+        "min": 5
+      },
+      "f": 1
+    }
+  },
+  {
+    "id": "psl-four",
+    "family": "PSL",
+    "source": "zy-orth",
+    "locator": "Corollary 1.3(ii)–(iii)",
+    "statement": "Regular realization outside six residue classes modulo 840.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 4,
+      "p": {
+        "min": 5,
+        "mod": 840,
+        "except": [
+          311,
+          479,
+          551,
+          671,
+          719,
+          839
+        ]
+      },
+      "f": 1
+    }
+  },
+  {
+    "id": "psu-four",
+    "family": "PSU",
+    "source": "zy-orth",
+    "locator": "Corollary 1.3(ii)–(iii)",
+    "statement": "Regular realization outside six residue classes modulo 840.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 4,
+      "p": {
+        "min": 5,
+        "mod": 840,
+        "except": [
+          1,
+          121,
+          169,
+          289,
+          361,
+          529
+        ]
+      },
+      "f": 1
+    }
+  },
+  {
+    "id": "rigid-g2",
+    "family": "G2",
+    "source": "gm",
+    "locator": "Theorem 1.3",
+    "statement": "Rational rigidity for G2 over prime fields with p ≥ 5.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "p": {
+        "min": 5
+      },
+      "f": 1
+    }
+  },
+  {
+    "id": "rigid-f4",
+    "family": "F4",
+    "source": "gly",
+    "locator": "Corollary 1.2",
+    "statement": "Rational rigidity for F4 over prime fields with p ≥ 5.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "p": {
+        "min": 5
+      },
+      "f": 1
+    }
+  },
+  {
+    "id": "rigid-e8",
+    "family": "E8",
+    "source": "gm",
+    "locator": "Theorem 1.3",
+    "statement": "Rational rigidity for E8 over prime fields with p ≥ 7.",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "p": {
+        "min": 7
+      },
+      "f": 1
+    }
+  },
+  {
+    "id": "sz8",
+    "family": "Sz",
+    "source": "biallas",
+    "locator": "Theorem 1.1, Corollary 1.2 and Appendix A",
+    "statement": "A regular Sz(8) cover after cubic base change and a degree-65 specialization.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "regular",
+      "polynomial"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "q": 8
+    },
+    "date": "2026-09-12"
+  },
+  {
+    "id": "u34",
+    "family": "PSU",
+    "source": "u34",
+    "locator": "Theorem 5.1",
+    "statement": "A regular cover with four branch points, given by a degree-65 polynomial over ℚ(t).",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "q": 4,
+      "d": 3
+    },
+    "date": "2026-11-16"
+  },
+  {
+    "id": "l38",
+    "family": "PSL",
+    "source": "l38",
+    "locator": "Theorem A",
+    "statement": "Three disjoint extensions from mod-2 Hecke systems at levels 157, 223 and 271.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "q": 8,
+      "d": 3
+    },
+    "date": "2026-12-01"
+  },
+  {
+    "id": "u38",
+    "family": "PSU",
+    "source": "u389",
+    "locator": "Theorem 7.1(i)",
+    "statement": "The projective unitary image at level 223 is unramified outside 2 and 223.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "q": 8,
+      "d": 3
+    },
+    "date": "2026-12-02"
+  },
+  {
+    "id": "u39",
+    "family": "PSU",
+    "source": "u389",
+    "locator": "Theorem 7.1(ii)",
+    "statement": "Three extensions at levels 181 and 281 in characteristic 3.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "q": 9,
+      "d": 3
+    },
+    "date": "2026-12-02"
+  },
+  {
+    "id": "sz32",
+    "family": "Sz",
+    "source": "jaswal",
+    "locator": "Theorem 1.1",
+    "statement": "Sz(32) unramified outside 2 and 7.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "q": 32
+    },
+    "date": "2026-12-06"
+  },
+  {
+    "id": "l3128",
+    "family": "PSL",
+    "source": "bornstein",
+    "locator": "Abstract, v1",
+    "statement": "Proposed image from the level-463 system using Shaska’s attachment theorem.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "q": 128,
+      "d": 3
+    },
+    "see_also": [
+      "l38"
+    ],
+    "date": "2026-12-09"
+  },
+  {
+    "id": "sz-table-11",
+    "family": "Sz",
+    "source": "jaswal",
+    "locator": "Theorem 1.3, Table 1",
+    "statement": "Sz(2ᶠ) unramified outside 2 and 11 for f in {15}.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "f": [
+        15
+      ]
+    }
+  },
+  {
+    "id": "sz-table-17",
+    "family": "Sz",
+    "source": "jaswal",
+    "locator": "Theorem 1.3, Table 1",
+    "statement": "Sz(2ᶠ) unramified outside 2 and 17 for f in {7, 21, 29, 63, 91, 175}.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "f": [
+        7,
+        21,
+        29,
+        63,
+        91,
+        175
+      ]
+    }
+  },
+  {
+    "id": "sz-table-19",
+    "family": "Sz",
+    "source": "jaswal",
+    "locator": "Theorem 1.3, Table 1",
+    "statement": "Sz(2ᶠ) unramified outside 2 and 19 for f in {45, 675, 1125}.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "f": [
+        45,
+        675,
+        1125
+      ]
+    }
+  },
+  {
+    "id": "sz-table-23",
+    "family": "Sz",
+    "source": "jaswal",
+    "locator": "Theorem 1.3, Table 1",
+    "statement": "Sz(2ᶠ) unramified outside 2 and 23 for f in {39, 57, 1027}.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "f": [
+        39,
+        57,
+        1027
+      ]
+    }
+  },
+  {
+    "id": "sz-table-31",
+    "family": "Sz",
+    "source": "jaswal",
+    "locator": "Theorem 1.3, Table 1",
+    "statement": "Sz(2ᶠ) unramified outside 2 and 31 for f in {9, 1971}.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "f": [
+        9,
+        1971
+      ]
+    }
+  },
+  {
+    "id": "sz-table-43",
+    "family": "Sz",
+    "source": "jaswal",
+    "locator": "Theorem 1.3, Table 1",
+    "statement": "Sz(2ᶠ) unramified outside 2 and 43 for f in {11, 19, 127}.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "f": [
+        11,
+        19,
+        127
+      ]
+    }
+  },
+  {
+    "id": "sz-table-47",
+    "family": "Sz",
+    "source": "jaswal",
+    "locator": "Theorem 1.3, Table 1",
+    "statement": "Sz(2ᶠ) unramified outside 2 and 47 for f in {17, 789, 887}.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "f": [
+        17,
+        789,
+        887
+      ]
+    }
+  },
+  {
+    "id": "sz-table-83",
+    "family": "Sz",
+    "source": "jaswal",
+    "locator": "Theorem 1.3, Table 1",
+    "statement": "Sz(2ᶠ) unramified outside 2 and 83 for f in {13}.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "f": [
+        13
+      ]
+    }
+  },
+  {
+    "id": "vertical",
+    "family": "PSL",
+    "source": "wiese",
+    "locator": "Theorem 1.1, Corollary 1.2",
+    "statement": "Fix p. Infinitely many f give PSL₂(pᶠ).",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "p",
+        "kind": "forall"
+      },
+      {
+        "bind": "f",
+        "kind": "infinitely-many"
+      }
+    ]
+  },
+  {
+    "id": "horizontal",
+    "family": "PSL",
+    "source": "dw",
+    "locator": "Theorem 1.1(a)",
+    "statement": "Fix f ≥ 1. A positive-density set of primes p gives PSL₂(pᶠ).",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "f",
+        "kind": "forall"
+      },
+      {
+        "bind": "p",
+        "kind": "positive-density"
+      }
+    ]
+  },
+  {
+    "id": "square-density",
+    "family": "PSL",
+    "source": "zy-mod",
+    "locator": "§1, citing Dieulefait–Vila §3.2",
+    "statement": "A set of primes of density 1 − 2⁻¹⁰ works in degree 2.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "p",
+        "kind": "positive-density"
+      }
+    ],
+    "see_also": [
+      "dv"
+    ]
+  },
+  {
+    "id": "maeda",
+    "family": "PSL",
+    "source": "maeda",
+    "locator": "Theorem 1.1(a)",
+    "statement": "Assuming the stated Maeda conjecture, for each fixed positive even f, density one in p with ramification only at p.",
+    "math": "conditional",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "f",
+        "kind": "forall"
+      },
+      {
+        "bind": "p",
+        "kind": "density-one"
+      }
+    ]
+  },
+  {
+    "id": "nesterov-psl",
+    "family": "PSL",
+    "source": "nesterov",
+    "locator": "Theorem 1, pp. 2 and 11",
+    "statement": "Cyclic covers give families with unbounded dimension and field degree subject to linked congruences. Review the two versions of the n restriction before matching.",
+    "math": "reported",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "d",
+        "kind": "infinitely-many"
+      },
+      {
+        "bind": "f",
+        "kind": "exists"
+      }
+    ]
+  },
+  {
+    "id": "nesterov-psu",
+    "family": "PSU",
+    "source": "nesterov",
+    "locator": "Theorem 1, pp. 2 and 11",
+    "statement": "Cyclic covers give families with unbounded dimension and field degree subject to linked congruences. Review the two versions of the n restriction before matching.",
+    "math": "reported",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "d",
+        "kind": "infinitely-many"
+      },
+      {
+        "bind": "f",
+        "kind": "exists"
+      }
+    ]
+  },
+  {
+    "id": "kls-symp",
+    "family": "PSp",
+    "source": "kls1",
+    "locator": "Theorem 1.2",
+    "statement": "For each prime p, even dimension and t ≥ 1, some f divisible by t yields PSp or PGSp.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "p",
+        "kind": "forall"
+      },
+      {
+        "bind": "d",
+        "kind": "forall"
+      },
+      {
+        "bind": "t",
+        "kind": "forall"
+      },
+      {
+        "bind": "f",
+        "kind": "exists"
+      }
+    ]
+  },
+  {
+    "id": "adsw",
+    "family": "PSp",
+    "source": "adsw",
+    "locator": "Theorem 1.1",
+    "statement": "For fixed even dimension and f, a positive-density set of primes gives PSp or PGSp.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "d",
+        "kind": "forall"
+      },
+      {
+        "bind": "f",
+        "kind": "forall"
+      },
+      {
+        "bind": "p",
+        "kind": "positive-density"
+      }
+    ]
+  },
+  {
+    "id": "kls-odd",
+    "family": "Omega",
+    "source": "kls2",
+    "locator": "Theorem 1.2(2)–(3)",
+    "statement": "For odd p and t ≥ 1, some f divisible by t yields SO or its derived group. The derived group is available for p ≡ 3 or 5 mod 8.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "p",
+        "kind": "forall"
+      },
+      {
+        "bind": "t",
+        "kind": "forall"
+      },
+      {
+        "bind": "f",
+        "kind": "exists"
+      }
+    ]
+  },
+  {
+    "id": "kls-g2",
+    "family": "G2",
+    "source": "kls2",
+    "locator": "Theorem 1.2(1)",
+    "statement": "For each prime p and t ≥ 1 (even t if p = 3), some f divisible by t gives G₂(pᶠ).",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "p",
+        "kind": "forall"
+      },
+      {
+        "bind": "t",
+        "kind": "forall"
+      },
+      {
+        "bind": "f",
+        "kind": "exists"
+      }
+    ]
+  },
+  {
+    "id": "zenteno-plus",
+    "family": "POmega+",
+    "source": "zenteno",
+    "locator": "Theorem 1.1",
+    "statement": "For each even dimension ≥ 8 and odd prime, infinitely many degrees give at least one of PΩ, PSO, PO, PGO with one of the two signs.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "d",
+        "kind": "forall"
+      },
+      {
+        "bind": "p",
+        "kind": "forall"
+      },
+      {
+        "bind": "f",
+        "kind": "infinitely-many"
+      }
+    ]
+  },
+  {
+    "id": "zenteno-minus",
+    "family": "POmega-",
+    "source": "zenteno",
+    "locator": "Theorem 1.1",
+    "statement": "For each even dimension ≥ 8 and odd prime, infinitely many degrees give at least one of PΩ, PSO, PO, PGO with one of the two signs.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "d",
+        "kind": "forall"
+      },
+      {
+        "bind": "p",
+        "kind": "forall"
+      },
+      {
+        "bind": "f",
+        "kind": "infinitely-many"
+      }
+    ]
+  },
+  {
+    "id": "sz-multiples",
+    "family": "Sz",
+    "source": "jaswal",
+    "locator": "Theorem 1.2(b)",
+    "statement": "For each positive odd t there is an odd multiple f of t and a prime ℓ giving Sz(2ᶠ) unramified outside 2 and ℓ.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "t",
+        "kind": "forall"
+      },
+      {
+        "bind": "f",
+        "kind": "exists"
+      },
+      {
+        "bind": "ell",
+        "kind": "exists"
+      }
+    ]
+  },
+  {
+    "id": "congruence",
+    "family": "SL",
+    "source": "karabiyik",
+    "locator": "Corollary 5.1",
+    "statement": "For p = 13 and 19, compatible totally real SL₂(ℤ/pᵐℤ) extensions for all m ≥ 1. This is a different coefficient ring for m > 1.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "totally-real",
+      "restricted"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "m",
+        "kind": "forall"
+      }
+    ]
+  },
+  {
+    "id": "split-nilpotent",
+    "family": "extension",
+    "source": "fl",
+    "locator": "Theorem 1.2",
+    "statement": "Every finite split embedding problem over ℚ with nilpotent kernel has a proper solution. In particular this gives semidirect products with such a kernel and a realized quotient.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "problem",
+        "kind": "forall"
+      }
+    ]
+  },
+  {
+    "id": "grunwald",
+    "family": "solvable",
+    "source": "demeio",
+    "locator": "Corollary 1.2",
+    "statement": "Finite solvable groups with prescribed local extensions at finitely many places away from the group order, with each local group embedding into the target.",
+    "math": "reported",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "problem",
+        "kind": "forall"
+      }
+    ],
+    "date": "2026-04-20"
+  },
+  {
+    "id": "igp24",
+    "family": "all",
+    "source": "igp24",
+    "locator": "Competition report, degree-24 results",
+    "statement": "The competition reports polynomial examples for all 25,000 transitive subgroups of S₂₄ up to conjugacy. Degree here is permutation degree.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "polynomial"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "transitive-24",
+        "kind": "forall"
+      }
+    ],
+    "see_also": [
+      "mathieu"
+    ],
+    "date": "2026-07"
+  }
+]

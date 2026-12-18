@@ -1,0 +1,89 @@
+{
+  "base": "Q",
+  "reviewed": "2026-12-17",
+  "historical_source": "zy-list",
+  "historical_bound": 100000000,
+  "historical": [
+    "Sz 8",
+    "PSU 3 4",
+    "PSU 3 8",
+    "M23",
+    "PSL 3 8",
+    "Sz 32",
+    "PSU 3 9"
+  ],
+  "watch": [
+    {
+      "group": "SL 2 17",
+      "source": "karabiyik",
+      "note": "§1.1 surveys earlier prime cases and Theorem 1.1 adds 13 and 19. Check the intervening prime 17 for later lifts."
+    },
+    {
+      "group": "PSL 2 729",
+      "source": "dfv",
+      "note": "Test 3⁶ after the small ternary cases. The degree is even, so the odd-degree examples alone do not apply."
+    }
+  ],
+  "smallgroups": {
+    "SL 2 2": [
+      6,
+      1
+    ],
+    "SL 2 3": [
+      24,
+      3
+    ],
+    "SL 2 4": [
+      60,
+      5
+    ],
+    "SL 2 5": [
+      120,
+      5
+    ],
+    "SL 2 7": [
+      336,
+      114
+    ],
+    "SL 2 8": [
+      504,
+      156
+    ],
+    "SL 2 9": [
+      720,
+      409
+    ],
+    "PSL 2 2": [
+      6,
+      1
+    ],
+    "PSL 2 3": [
+      12,
+      3
+    ],
+    "PSL 2 4": [
+      60,
+      5
+    ],
+    "PSL 2 5": [
+      60,
+      5
+    ],
+    "PSL 2 7": [
+      168,
+      42
+    ],
+    "PSL 2 8": [
+      504,
+      156
+    ],
+    "PSL 2 9": [
+      360,
+      118
+    ],
+    "PSL 2 11": [
+      660,
+      13
+    ]
+  }
+}

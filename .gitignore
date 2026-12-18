@@ -1,6 +1,5 @@
 # Local secrets and environment managers, at any depth
 .env*
-!.env.example
 *.env
 *.env.*
 .envrc*
@@ -66,3 +65,36 @@ build/
 .DS_Store
 .idea/
 .vscode/
+
+# Other local auth files, shell state and notebook checkpoints
+*.crt
+*.ppk
+*.kdbx
+.auth/
+*.auth.json
+auth.json
+.oauth*
+*.token
+.tokens*
+.token
+.htpasswd
+.bash_history
+.zsh_history
+.docker/
+.config/
+.keychain*
+.ipynb_checkpoints/
+*.p8
+*.pkcs12
+*.kdb
+*.apikey
+*api_key*
+*api-key*
+*access_token*
+*access-token*
+*password*
+*.tfstate*
+.terraform/
+.netrwhist
+.gitconfig
+.github-token

@@ -1,0 +1,163 @@
+{
+  "PSL": {
+    "kind": "classical",
+    "title": "Projective special linear",
+    "note": "Dimension d ≥ 2. The d = 2 slice has a separate field-degree survey.",
+    "type": "A"
+  },
+  "PSU": {
+    "kind": "classical",
+    "title": "Projective special unitary",
+    "note": "Dimension d ≥ 3. q indexes the unitary group over the quadratic field of size q².",
+    "type": "2A"
+  },
+  "Omega": {
+    "kind": "classical",
+    "title": "Odd orthogonal",
+    "note": "Odd dimension d ≥ 5. In even characteristic use the symplectic isomorphism.",
+    "type": "B"
+  },
+  "PSp": {
+    "kind": "classical",
+    "title": "Projective symplectic",
+    "note": "Even dimension d ≥ 4. PSp₄(p) also occurs as Ω₅(p).",
+    "type": "C"
+  },
+  "POmega+": {
+    "kind": "classical",
+    "title": "Even orthogonal, plus",
+    "note": "Even dimension d ≥ 8. The six-dimensional isomorphism is handled by PSL₄.",
+    "type": "D"
+  },
+  "POmega-": {
+    "kind": "classical",
+    "title": "Even orthogonal, minus",
+    "note": "Even dimension d ≥ 8. Dimension six corresponds to PSU₄.",
+    "type": "2D"
+  },
+  "G2": {
+    "kind": "exceptional",
+    "title": "G₂",
+    "note": "Prime fields and some extension degrees. G₂(2) itself is not simple.",
+    "type": "G2"
+  },
+  "F4": {
+    "kind": "exceptional",
+    "title": "F₄",
+    "note": "Prime-field rigidity in good characteristic.",
+    "type": "F4"
+  },
+  "E6": {
+    "kind": "exceptional",
+    "title": "E₆",
+    "note": "Audit simple quotients and the field of definition.",
+    "type": "E6"
+  },
+  "2E6": {
+    "kind": "exceptional",
+    "title": "Twisted E₆",
+    "note": "Check the graph twist and the central quotient.",
+    "type": "2E6"
+  },
+  "E7": {
+    "kind": "exceptional",
+    "title": "E₇",
+    "note": "A Zariski-dense image alone does not identify the finite simple image.",
+    "type": "E7"
+  },
+  "E8": {
+    "kind": "exceptional",
+    "title": "E₈",
+    "note": "Prime-field rigidity in good characteristic.",
+    "type": "E8"
+  },
+  "Sz": {
+    "kind": "exceptional",
+    "title": "Suzuki",
+    "note": "q = 2ᶠ for odd f ≥ 3. Separate from the sporadic group Suz.",
+    "type": "2B2"
+  },
+  "Ree": {
+    "kind": "exceptional",
+    "title": "Small Ree",
+    "note": "q = 3ᶠ for odd f ≥ 3. The derived group at q = 3 is PSL₂(8).",
+    "type": "2G2"
+  },
+  "2F4": {
+    "kind": "exceptional",
+    "title": "Large Ree",
+    "note": "q = 2ᶠ for odd f ≥ 3. Select Tits separately at q = 2.",
+    "type": "2F4"
+  },
+  "3D4": {
+    "kind": "exceptional",
+    "title": "Triality",
+    "note": "The field parameter q indexes the triality twist.",
+    "type": "3D4"
+  },
+  "Tits": {
+    "kind": "special",
+    "title": "Tits group",
+    "note": "The simple derived group ²F₄(2)′. Included separately from the 26 sporadics."
+  },
+  "sporadic": {
+    "kind": "special",
+    "title": "Sporadic simple groups",
+    "note": "26 individual groups with orders. Use the ATLAS name, e.g. M23, Suz or Fi24'."
+  },
+  "A": {
+    "kind": "degree",
+    "title": "Alternating",
+    "note": "All degrees d ≥ 1. Simple for d ≥ 5."
+  },
+  "S": {
+    "kind": "degree",
+    "title": "Symmetric",
+    "note": "All degrees d ≥ 1."
+  },
+  "2.A": {
+    "kind": "degree",
+    "title": "Alternating double cover",
+    "note": "The nontrivial Schur double cover in degrees d ≥ 4."
+  },
+  "SL": {
+    "kind": "linear",
+    "title": "Special linear",
+    "note": "Dimension d ≥ 2. Track the central lifting problem separately."
+  },
+  "cyclic": {
+    "kind": "solvable",
+    "title": "Cyclic groups",
+    "note": "Finite groups over ℚ. The ordinary solvable theorem applies."
+  },
+  "abelian": {
+    "kind": "solvable",
+    "title": "Abelian groups",
+    "note": "Finite groups over ℚ. The ordinary solvable theorem applies."
+  },
+  "p-group": {
+    "kind": "solvable",
+    "title": "Finite p-groups",
+    "note": "Finite groups over ℚ. The ordinary solvable theorem applies."
+  },
+  "nilpotent": {
+    "kind": "solvable",
+    "title": "Nilpotent groups",
+    "note": "Finite groups over ℚ. The ordinary solvable theorem applies."
+  },
+  "supersolvable": {
+    "kind": "solvable",
+    "title": "Supersolvable groups",
+    "note": "Finite groups over ℚ. The ordinary solvable theorem applies."
+  },
+  "solvable": {
+    "kind": "solvable",
+    "title": "Solvable groups",
+    "note": "Finite groups over ℚ. The ordinary solvable theorem applies."
+  },
+  "extension": {
+    "kind": "structural",
+    "title": "Extensions and products",
+    "note": "Check kernels, splitting and compatibility of quotient maps."
+  }
+}
