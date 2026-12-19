@@ -34,6 +34,10 @@ def verify(atlas):
         require(family in families or family == "all", f"{i} — missing family")
         for ref in [r["source"], *r.get("see_also", [])]:
             require(ref in atlas.references, f"{i} — missing source {ref}")
+        if r["lean"].startswith("external"):
+            require(r.get("lean_source") in atlas.references, f"{i} — missing Lean reference")
+        else:
+            require("lean_source" not in r, f"{i} — unexpected external Lean reference")
         if r["lean"] == "GaloisAtlas.realizable_abelian":
             require(family == "abelian", f"{i} — abelian proof needs an abelian target")
         if r["computation"] == "local-factorizations":

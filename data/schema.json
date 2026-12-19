@@ -177,6 +177,7 @@
               "note",
               "announcement",
               "discussion",
+              "repository",
               "database"
             ]
           }
@@ -257,8 +258,14 @@
             "enum": [
               "untracked",
               "external",
+              "external-source",
+              "external-partial",
               "GaloisAtlas.realizable_abelian"
             ]
+          },
+          "lean_source": {
+            "type": "string",
+            "minLength": 1
           },
           "computation": {
             "enum": [

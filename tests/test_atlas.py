@@ -22,6 +22,8 @@ class TestAtlas(unittest.TestCase):
             ("math", "proof"),
             ("computation", "local-factorizations"),
             ("lean", "GaloisAtlas.realizable_abelian"),
+            ("lean", "external"),
+            ("lean_source", "sl23-lean"),
             ("when", {"f": {"mod": 3}}),
             ("when", {"f": {"mod": 3, "residues": [3]}}),
             ("when", {"q": {"python": "pass"}}),
@@ -108,6 +110,32 @@ class TestAtlas(unittest.TestCase):
         self.assertNotIn("prime", self.hits("SL 2 13"))
         self.assertIn("mestre", self.hits("SL 2 9"))
 
+    def test_lean_scope(self):
+        def row(group, key):
+            return next(r for r in self.db.status(group)["evidence"] if r["id"] == key)
+
+        self.assertEqual(self.db.status("SL 2 23")["status"], "reported")
+        self.assertEqual(row("SL 2 23", "sl23-lift")["conclusions"], ["ordinary"])
+        self.assertNotIn("psl23-real", self.hits("SL 2 23"))
+        self.assertIn("totally-real", row("PSL 2 23", "psl23-real")["conclusions"])
+        self.assertNotIn("sl23-lift", self.hits("SL 2 23^2"))
+        self.assertNotIn("sl23-lift", self.hits("SL 3 23"))
+        for group, cover in [("Sz 8", "sz8"), ("PSU 3 4", "u34")]:
+            point = row(group, cover + "-specialization")
+            self.assertEqual(point["lean"], "external-source")
+            self.assertEqual(point["conclusions"], ["ordinary", "polynomial"])
+            self.assertEqual(row(group, cover)["lean"], "untracked")
+        for group, key in [
+            ("PSL 3 8", "l38"),
+            ("PSU 3 8", "u38-descent"),
+            ("PSU 3 9", "u39-descent"),
+        ]:
+            self.assertEqual(row(group, key)["lean"], "external-partial")
+        self.assertNotIn("sz8-specialization", self.hits("Sz 32"))
+        self.assertNotIn("u34-specialization", self.hits("PSU 3 8"))
+        self.assertNotIn("u38-descent", self.hits("PSU 4 8"))
+        self.assertNotIn("u39-descent", self.hits("PSU 3 81"))
+
     def test_classification(self):
         data = self.db.simple()
         self.assertEqual(len(data), 161)
@@ -160,6 +188,8 @@ class TestAtlas(unittest.TestCase):
         self.assertEqual(cli("status", "SL", "2", "13")["status"], "reported")
         self.assertEqual(cli("reductions", "SL", "2", "17")["center_order"], 2)
         self.assertIn("mathieu", cli("references", "M23"))
+        self.assertIn("u389-lean", cli("references", "PSU", "3", "9"))
+        self.assertIn("level157-lean", cli("references", "PSL", "3", "8"))
         self.assertEqual(cli("unresolved", "--simple"), [])
         self.assertEqual(len(cli("unresolved", "--simple", "--include-reports")), 7)
         self.assertEqual(len(cli("unresolved", "--max-order", "10000")), 1)

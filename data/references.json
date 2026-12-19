@@ -232,5 +232,83 @@
     "title": "Groups of the form SL₂ over binary fields as Galois groups over ℚ (2004)",
     "url": "https://math.uni.lu/~wiese/research/galois/GroupTable.pdf",
     "publication": "database"
+  },
+  "solvable-lean": {
+    "authors": "FelixDou",
+    "title": "Shafarevich’s theorem over ℚ in Lean",
+    "url": "https://github.com/FelixDou/lean-inverse-galois/blob/2316b98299e5e17333b01cf709f1e930b4403709/InverseGalois/Shafarevich.lean#L11",
+    "publication": "repository"
+  },
+  "prime-lift-lean": {
+    "authors": "FelixDou",
+    "title": "Proper lifts with a finite p-group kernel",
+    "url": "https://github.com/FelixDou/lean-inverse-galois/blob/2316b98299e5e17333b01cf709f1e930b4403709/InverseGalois/RelativeLifting.lean#L4312",
+    "publication": "repository"
+  },
+  "alt-kernel-lean": {
+    "authors": "FelixDou",
+    "title": "Products of alternating groups as kernels",
+    "url": "https://github.com/FelixDou/lean-inverse-galois/blob/2316b98299e5e17333b01cf709f1e930b4403709/InverseGalois/ArithmeticGeometry.lean#L9233",
+    "publication": "repository"
+  },
+  "alt-central-lean": {
+    "authors": "FelixDou",
+    "title": "Semidirect products with perfect central covers",
+    "url": "https://github.com/FelixDou/lean-inverse-galois/blob/2316b98299e5e17333b01cf709f1e930b4403709/InverseGalois/CentralModels.lean#L749",
+    "publication": "repository"
+  },
+  "alt-lean": {
+    "authors": "Timeroot",
+    "title": "Regular and ordinary realizations of alternating groups",
+    "url": "https://github.com/Timeroot/InverseGaloisProblem/blob/973f72c1900fb72c460833448b472899fa659366/InverseGalois/Rigidity/RET/RegularAlternating.lean#L251",
+    "publication": "repository"
+  },
+  "sym-lean": {
+    "authors": "Timeroot",
+    "title": "Regular and ordinary realizations of symmetric groups",
+    "url": "https://github.com/Timeroot/InverseGaloisProblem/blob/973f72c1900fb72c460833448b472899fa659366/InverseGalois/Rigidity/RET/RegularSymmetric.lean#L150",
+    "publication": "repository"
+  },
+  "sl23-lean": {
+    "authors": "joshuaalsalihi",
+    "title": "SL₂(𝔽₂₃) as a Galois group over ℚ in Lean",
+    "url": "https://github.com/joshuaalsalihi/sl2-f23-galois/blob/51cbff371d6707f60e2d83f004548547a8bf3616/Solution.lean#L22",
+    "publication": "repository"
+  },
+  "psl23-lean": {
+    "authors": "joshuaalsalihi",
+    "title": "The totally real PSL₂(23) splitting field",
+    "url": "https://github.com/joshuaalsalihi/sl2-f23-galois/blob/51cbff371d6707f60e2d83f004548547a8bf3616/Targets.lean#L61-L85",
+    "publication": "repository"
+  },
+  "sz8-lean": {
+    "authors": "Biallas",
+    "title": "The Sz(8) specialization in Lean",
+    "url": "https://github.com/sebastianbiallas/sz8-over-q/blob/1fec485dad123e41af9f5260de2270e452a2ba28/lean/Sz8/Galois/SuzukiGalois.lean#L21",
+    "publication": "repository"
+  },
+  "u34-lean": {
+    "authors": "Shaska",
+    "title": "The Galois group of the polynomial of Corollary 5.2 in Lean",
+    "url": "https://github.com/sha-aims/u34-over-q/blob/58bf4801753688e6e29da093b4013113d2254469/lean/U34/Galois/MainTheorem.lean#L241-L258",
+    "publication": "repository"
+  },
+  "u389-shestakov": {
+    "authors": "Shestakov",
+    "title": "Realizing U₃(8), U₃(9) and U₃(9)³ over ℚ via modular symbols in characteristics 2 and 3",
+    "url": "https://doi.org/10.5281/zenodo.24760641",
+    "publication": "manuscript"
+  },
+  "u389-lean": {
+    "authors": "Shestakov",
+    "title": "Hecke symmetry, finite calculations and descent for unitary groups",
+    "url": "https://github.com/mixox1/u3-galois-realizations/tree/18dfab0b7a7f4d60fc5e6d01b15b6e26ee564f0e/lean4",
+    "publication": "repository"
+  },
+  "level157-lean": {
+    "authors": "Codex & Alexander Antonov",
+    "title": "From a generalized Hecke eigenspace at level 157 to the full group SL₃(8) in Lean (v2)",
+    "url": "https://isitsolved.com/journal/2612.01513/from-a-generalized-hecke-eigenspace-at-level-157-to-the-full",
+    "publication": "manuscript"
   }
 }

@@ -1,6 +1,6 @@
 # The inverse Galois problem over ℚ
 
-**Literature review through 17 December 2026** · [Look up a group](README.md#look-up-a-group) · [Sources](data/references.json) · [What the labels mean](CONTRIBUTING.md#evidence)
+**Literature survey of 17 December 2026** · [Lean review of 19 December](docs/lean-review.md) · [Look up a group](README.md#look-up-a-group) · [Sources](data/references.json) · [What the labels mean](CONTRIBUTING.md#evidence)
 
 The ordinary question asks, for a finite group $G$, whether there is a finite Galois extension $L/\mathbb Q$ with $\operatorname{Gal}(L/\mathbb Q)\cong G$. The general problem is open. Two advances change the short list considerably. Every prime field already works for PSL₂, and recent manuscripts address all seven entries left unreferenced in a widely used 2025 list of small simple groups.
 
@@ -17,6 +17,8 @@ The remaining work has two distinct parts. **Within the simple groups**, the bro
 | Local data for solvable groups | [Demeio, Corollary 1.2](https://arxiv.org/abs/2604.18099v2) reports prescribed completions at finitely many places of a number field, excluding finite places dividing the group order and requiring each local Galois group to embed in the target. |
 
 A **regular** realization is a finite Galois extension of ℚ(t) with no new algebraic constants. Hilbert irreducibility gives ordinary realizations by specialization. A **totally real** realization restricts the archimedean behavior. A polynomial is evidence for the group of its **splitting field**. These conditions answer different questions. For example, an irreducible degree-23 polynomial can have splitting field of degree 10,200,960. See [Huang et al., §§1.1–1.2](https://arxiv.org/abs/2608.08538v2).
+
+The [Lean review](docs/lean-review.md#solvable-groups-and-extensions) verifies an external proof of Shafarevich's theorem, specialization from ℚ(t) and a proper lift for a prescribed quotient in the split p-group case. A different theorem gives realizability when the kernel is a product of alternating groups of degrees 5 or ≥ 7 and the quotient is realizable. This theorem allows mixed degrees but leaves the quotient field unspecified. The [regular proofs](docs/lean-review.md#regular-realizations) include all symmetric and alternating groups and several solvable families.
 
 ## PSL2 over finite fields
 
@@ -53,7 +55,8 @@ A realization of SL₂ gives a projective quotient. In the reverse direction the
 
 - In even characteristic the center is trivial. In odd characteristic SL₂(3) is solvable, and SL₂(9) is the double cover of A₆. The primes 5, 7 and 11 have earlier regular constructions reviewed in [Karabiyik, §1.1](https://arxiv.org/abs/2609.03946v1).
 - For **13 and 19**, [Karabiyik, Theorems 1.1–1.2 and §2.5](https://arxiv.org/abs/2609.03946v1) reports totally real SL₂ extensions. Polynomials of degree 14 and 20 first give projective fields. Böge's local criterion and a twist enter the lifting argument. Corollary 5.1 treats $\mathrm{SL}_2(\mathbb Z/p^m\mathbb Z)$, a different coefficient ring from $\mathbb F_{p^m}$ when $m>1$.
-- **SL₂(17)** has order $17(17^2-1)=4{,}896$. The prime theorem solves its quotient. We have no lift indexed. This makes it a target for checking later work, without a claim of minimality. Similarly, [Calegari's totally real PSL₂(23) example](https://galoisrepresentations.org/2026/09/20/an-even-psl_2f_23-galois-extension/) by itself supplies no lift.
+- **SL₂(17)** has order $17(17^2-1)=4{,}896$. The prime theorem solves its quotient. The [PGL₂(17) rigidity example](docs/lean-review.md#further-timeroot-statements-inspected-at-source) concerns a different group. We have no lift indexed and make no claim of minimality.
+- **SL₂(23)** has order 12,144. [Calegari's example](https://galoisrepresentations.org/2026/09/20/an-even-psl_2f_23-galois-extension/) addresses the projective group. A [separate Lean project](https://github.com/joshuaalsalihi/sl2-f23-galois/blob/51cbff371d6707f60e2d83f004548547a8bf3616/Solution.lean#L22) proves the lift over ℚ. We [rebuilt the proof and checked the finite Galois witness](docs/lean-review.md#the-lift-at-23). Total reality is proved for the PSL₂(23) splitting field. The SL₂(23) theorem gives an ordinary realization.
 
 The issue already occurs for cyclic groups. Complex conjugation has order at most two in a $C_4$ extension and therefore maps trivially to its quadratic quotient. So ℚ(i) cannot be that quotient, even though $C_4$ itself occurs over ℚ, for example in ℚ(ζ₅).
 
@@ -73,6 +76,8 @@ The issue already occurs for cyclic groups. Complex conjugation has order at mos
 
 ### How much has been checked?
 
+- **Sz(8) and PSU₃(4)** have [Lean proofs for specific degree-65 polynomials](docs/lean-review.md#two-degree-65-polynomials). We inspected the sources and upstream audits. The regular covers remain separate claims.
+- **PSL₃(8), PSU₃(8) and PSU₃(9)** have [formalized steps](docs/lean-review.md#level-157). We replayed the level-157 image calculation and built [Shestakov's unitary descent project](docs/lean-review.md#unitary-descent). The compatible Galois representations still require external input. We found no complete Lean realization of **M₂₃ or Sz(32)** in the projects checked.
 - [The GAP test](tests/check_gap.py) compares all **161** names and orders with GAP's simple group iterator, allowing explicit isomorphisms. There are 160 distinct orders. A₈ and PSL₃(4) both have order 20,160 and count separately. The catalogue assigns 154 established entries and 7 reported entries. GAP checks the group list. The realization labels come from the cited literature.
 - For [the M₂₃ polynomial](data/m23.json) in Example 1.2, the test verifies a square discriminant and square-free modular factor degrees compatible with M₂₃ at eight primes. It is irreducible modulo 29. These are useful checks of the transcription. A larger group can exhibit the same cycle types. For the identification, see [the paper](https://arxiv.org/abs/2608.08538v2) and [the authors' code](https://github.com/shaowuz/m23isgalois). The atlas has not rerun their Magma certification.
 - The recent representation-theoretic arguments need more than a finite Hecke calculation. For example, [Shaska, pp. 2–3](https://arxiv.org/abs/2612.00708v1) discusses attaching a representation to torsion classes and the status of inputs to the trace formula. [Jaswal, §§1 and 5](https://manvirjaswal.github.io/papers/suzuki-galois/jaswal-suzuki-galois.pdf) discusses the automorphic inputs to the Suzuki argument. These dependencies and the full computations have not been independently audited here. The label **reported** leaves that review outstanding. It does not impose a conjectural hypothesis absent from the paper.

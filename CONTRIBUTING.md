@@ -9,10 +9,16 @@ The catalogue answers ordinary realizability over ℚ. Evidence has three separa
 | Field | Interpretation |
 | --- | --- |
 | `math` | `established` means a result in the established literature, including a classical result found via a survey. `reported` flags a claim still awaiting review here, including recent preprints and announcements. `conditional` means that a stated unproved hypothesis is needed. These are editorial assessments. |
-| `lean` | `untracked`, `external` or a checked local declaration. The [proof guide](docs/lean.md) records toolchains and limitations. A cited paper alone never earns a local proof label. |
+| `lean` | A checked declaration in the [atlas library](docs/lean.md), one of the external labels below, or `untracked` when no proof is indexed for the statement. |
 | `computation` | `unchecked` or `local-factorizations`. The latter refers only to the specific arithmetic checks in [the GAP script](tests/check_gap.py). |
 
-The reference's `publication` field records the source type separately. In a query the best matching **ordinary** status wins, in the order established, reported, conditional, unknown. All matches remain visible. The properties of different rows must be read separately. For instance an established ordinary result and a reported regular result leave regularity at the reported level.
+For each external label, `lean_source` identifies the proof reference. Record the revision, precise hypotheses and verification limits in the [external review](docs/lean-review.md).
+
+- `external` means we built the external proof and checked the relevant declaration's axioms.
+- `external-source` means we inspected the theorem statement, its proof at the endpoint and the upstream audit without rebuilding the project.
+- `external-partial` means we rebuilt specific steps. Read the statement for the missing mathematical inputs.
+
+The reference's `publication` field records the source type separately. A repository can contain a checked theorem while its result still carries the literature label `reported`. In a query the best matching **ordinary** status wins, in the order established, reported, conditional, unknown. All matches remain visible. The properties of different rows must be read separately. For instance an established ordinary result and a reported regular result leave regularity at the reported level.
 
 The `properties` list can additionally indicate regularity, a totally real witness, a polynomial over ℚ, a ramification restriction or an infinite independent family. Flags record selected conclusions and are not exhaustive. The statement and source specify the precise restrictions. An omitted property carries no negative inference.
 

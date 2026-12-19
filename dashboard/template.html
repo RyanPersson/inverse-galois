@@ -133,13 +133,21 @@ function source(key) {
 }
 function rule(id,via="",showCondition=false) {
   const r=db.rules[id];
-  const lean=r.lean==="external"?"external reference":r.lean==="untracked"?"no local proof indexed":r.lean;
+  const label={
+    "external":"external proof rebuilt",
+    "external-source":"external proof inspected at source",
+    "external-partial":"selected steps rebuilt, full realization outside Lean",
+    "untracked":"no proof indexed for this statement"
+  }[r.lean] || r.lean;
+  const lean=r.lean_source
+    ? '<a href="'+esc(db.refs[r.lean_source].url)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+' ↗</a>'
+    : esc(label);
   return '<div class="rule">'+badge(r.math)+' <small>'+esc(id)+'</small><p>'+esc(r.statement)+'</p>'+
     (showCondition && r.when ? '<p><code>'+esc(JSON.stringify(r.when))+'</code></p>':'')+
     (r.quantifiers?'<small>Context only · no individual matches</small><br>':'')+
     source(r.source)+'<div class="small">'+esc(r.locator)+'</div>'+
     (via && via!=="direct"?'<p class="small">Via '+esc(via)+(via.startsWith("central quotient")?" · ordinary conclusion only":"")+'</p>':'')+
-    '<div class="small">Lean · '+esc(lean)+'</div>'+
+    '<div class="small">Lean · '+lean+'</div>'+
     (r.computation==="local-factorizations"?'<p class="small">Local check of discriminant and modular factors only.</p>':'')+'</div>';
 }
 function setDetail(html) {

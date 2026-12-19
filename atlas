@@ -52,10 +52,14 @@ def evidence(db, rows):
         ref = db.references[r["source"]]
         print(f"  {r['id']} [{r['math']}] {r['statement']}")
         if "via" in r:
-            print(f"    {r['via']} · Lean {r['lean']} · computation {r['computation']}")
+            print(f"    {r['via']} · computation {r['computation']}")
         else:
             print("    " + json.dumps(r.get("when", r.get("quantifiers")), ensure_ascii=False))
         print(f"    {ref['authors']}, {r['locator']} ({ref['publication']})  {ref['url']}")
+        lean = f"Lean {r['lean']}"
+        if "lean_source" in r and r["lean_source"] != r["source"]:
+            lean += "  " + db.references[r["lean_source"]]["url"]
+        print("    " + lean)
 
 
 def main(args, db):
@@ -114,6 +118,7 @@ def main(args, db):
         data = db.status(query)
         if cmd == "references":
             keys = {key for r in data["evidence"] for key in [r["source"], *r.get("see_also", [])]}
+            keys.update(r["lean_source"] for r in data["evidence"] if "lean_source" in r)
             data = {k: db.references[k] for k in sorted(keys)}
             if not args.json:
                 for v in data.values():

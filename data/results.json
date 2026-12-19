@@ -32,7 +32,8 @@
     "when": {},
     "see_also": [
       "fl"
-    ]
+    ],
+    "lean_source": "solvable-lean"
   },
   {
     "id": "abelian",
@@ -53,34 +54,38 @@
     "family": "A",
     "source": "jly",
     "locator": "Theorem 0.2.1",
-    "statement": "Hilbert realizes the alternating groups in every positive degree.",
+    "statement": "Hilbert realizes the alternating groups in every positive degree. The linked Lean proof also gives regular realizations.",
     "math": "established",
     "properties": [
-      "ordinary"
+      "ordinary",
+      "regular"
     ],
     "lean": "external",
     "computation": "unchecked",
     "when": {},
     "see_also": [
       "serre"
-    ]
+    ],
+    "lean_source": "alt-lean"
   },
   {
     "id": "hilbert-symmetric",
     "family": "S",
     "source": "jly",
     "locator": "Theorem 0.2.1",
-    "statement": "Hilbert realizes the symmetric groups in every positive degree.",
+    "statement": "Hilbert realizes the symmetric groups in every positive degree. The linked Lean proof also gives regular realizations.",
     "math": "established",
     "properties": [
-      "ordinary"
+      "ordinary",
+      "regular"
     ],
     "lean": "external",
     "computation": "unchecked",
     "when": {},
     "see_also": [
       "serre"
-    ]
+    ],
+    "lean_source": "sym-lean"
   },
   {
     "id": "mestre",
@@ -804,6 +809,48 @@
     "date": "2026-09-03"
   },
   {
+    "id": "psl23-real",
+    "family": "PSL",
+    "source": "psl23-lean",
+    "locator": "Targets.f23_splittingField_galoisGroup and f23_splittingField_isTotallyReal",
+    "statement": "The splitting field of the explicit degree-24 polynomial f23Q is totally real with group PSL₂(23).",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "totally-real",
+      "polynomial"
+    ],
+    "lean": "external",
+    "lean_source": "psl23-lean",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "q": 23
+    }
+  },
+  {
+    "id": "sl23-lift",
+    "family": "SL",
+    "source": "sl23-lean",
+    "locator": "Solution.lean, Sl2F23Galois.sl2_f23_isRealizable",
+    "statement": "SL₂(23) occurs over ℚ by lifting the PSL₂(23) splitting field of f23Q. Total reality is proved for the projective field only.",
+    "math": "reported",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "external",
+    "lean_source": "sl23-lean",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "q": 23
+    },
+    "date": "2026-12-09",
+    "see_also": [
+      "psl23-lean"
+    ]
+  },
+  {
     "id": "sl-stems",
     "family": "PSL",
     "source": "karabiyik",
@@ -1344,6 +1391,27 @@
     "date": "2026-09-12"
   },
   {
+    "id": "sz8-specialization",
+    "family": "Sz",
+    "source": "sz8-lean",
+    "locator": "Sz8.Galois.gal_specialization_equiv_suzuki",
+    "statement": "At t = −7/5 the degree-65 polynomial has splitting-field group isomorphic to the matrix Suzuki group Sz(8).",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "polynomial"
+    ],
+    "lean": "external-source",
+    "lean_source": "sz8-lean",
+    "computation": "unchecked",
+    "when": {
+      "q": 8
+    },
+    "see_also": [
+      "biallas"
+    ]
+  },
+  {
     "id": "u34",
     "family": "PSU",
     "source": "u34",
@@ -1363,23 +1431,46 @@
     "date": "2026-11-16"
   },
   {
+    "id": "u34-specialization",
+    "family": "PSU",
+    "source": "u34-lean",
+    "locator": "U34.Galois.paper_gal_iso and card_paper_gal",
+    "statement": "The degree-65 polynomial of Corollary 5.2 has splitting-field group SU₃(4) of order 62,400. Its center is trivial, so this is PSU₃(4).",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "polynomial"
+    ],
+    "lean": "external-source",
+    "lean_source": "u34-lean",
+    "computation": "unchecked",
+    "when": {
+      "d": 3,
+      "q": 4
+    },
+    "see_also": [
+      "u34"
+    ]
+  },
+  {
     "id": "l38",
     "family": "PSL",
     "source": "l38",
     "locator": "Theorem A",
-    "statement": "Three disjoint extensions from mod-2 Hecke systems at levels 157, 223 and 271.",
+    "statement": "Three disjoint extensions from mod-2 Hecke systems at levels 157, 223 and 271. The separate Lean calculation at level 157 assumes a compatible representation.",
     "math": "reported",
     "properties": [
       "ordinary",
       "restricted"
     ],
-    "lean": "untracked",
+    "lean": "external-partial",
     "computation": "unchecked",
     "when": {
       "q": 8,
       "d": 3
     },
-    "date": "2026-12-01"
+    "date": "2026-12-01",
+    "lean_source": "level157-lean"
   },
   {
     "id": "u38",
@@ -1401,6 +1492,24 @@
     "date": "2026-12-02"
   },
   {
+    "id": "u38-descent",
+    "family": "PSU",
+    "source": "u389-shestakov",
+    "locator": "Theorem 1.2 and §6",
+    "statement": "Level 223 gives PSU₃(8) under the cited automorphic input. Lean checks Hecke and descent steps. The Galois representation and full image require further arguments.",
+    "math": "reported",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "external-partial",
+    "lean_source": "u389-lean",
+    "computation": "unchecked",
+    "when": {
+      "d": 3,
+      "q": 8
+    }
+  },
+  {
     "id": "u39",
     "family": "PSU",
     "source": "u389",
@@ -1418,6 +1527,24 @@
       "d": 3
     },
     "date": "2026-12-02"
+  },
+  {
+    "id": "u39-descent",
+    "family": "PSU",
+    "source": "u389-shestakov",
+    "locator": "Theorem 1.1 and §6",
+    "statement": "Under the cited automorphic input, three fields at levels 181 and 281 give a compositum with group PSU₃(9)³. Lean checks descent and finite calculations. The full images and independence are separate arguments.",
+    "math": "reported",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "external-partial",
+    "lean_source": "u389-lean",
+    "computation": "unchecked",
+    "when": {
+      "d": 3,
+      "q": 9
+    }
   },
   {
     "id": "sz32",
@@ -1989,6 +2116,66 @@
       "ordinary"
     ],
     "lean": "untracked",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "problem",
+        "kind": "forall"
+      }
+    ]
+  },
+  {
+    "id": "split-prime-lean",
+    "family": "extension",
+    "source": "fl",
+    "locator": "Theorem 1.2, p-group case over ℚ without local constraints",
+    "statement": "For a finite p-group P, any action of a finite group Q on P and any prescribed continuous surjection from the absolute Galois group of ℚ onto Q, there is a surjective lift to P ⋊ Q.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "external",
+    "lean_source": "prime-lift-lean",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "problem",
+        "kind": "forall"
+      }
+    ]
+  },
+  {
+    "id": "alternating-kernel",
+    "family": "extension",
+    "source": "alt-kernel-lean",
+    "locator": "PolynomialCovers.alternating_kernel",
+    "statement": "A finite group with realizable quotient and kernel a product of alternating groups of degrees 5 or ≥ 7 is realizable. Degrees may vary. The quotient field is not prescribed.",
+    "math": "reported",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "external",
+    "lean_source": "alt-kernel-lean",
+    "computation": "unchecked",
+    "quantifiers": [
+      {
+        "bind": "problem",
+        "kind": "forall"
+      }
+    ]
+  },
+  {
+    "id": "alternating-central-split",
+    "family": "extension",
+    "source": "alt-central-lean",
+    "locator": "Mestre.alternating_central_split",
+    "statement": "Let M be finite and perfect with a central 2-group kernel for a surjection onto a power of Aₙ, n = 5 or n ≥ 7. Then M ⋊ H occurs for every action of a realizable finite H.",
+    "math": "reported",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "external",
+    "lean_source": "alt-central-lean",
     "computation": "unchecked",
     "quantifiers": [
       {
