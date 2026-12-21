@@ -16,6 +16,8 @@ def gap_name(g):
     if len(parts) == 2:
         return f"{parts[0]}({parts[1]})"
     k, d, q = parts
+    if k in ("POmega+", "POmega-"):
+        return f"O{d}{k[-1]}({q})"
     return {"PSL": "L", "PSU": "U", "PSp": "S"}[k] + f"{d}({q})"
 
 
@@ -29,7 +31,7 @@ def main():
         f"coeff:={coeff[::-1]};;\n"
         + r"""
 LoadPackage("ctbllib");;
-for g in SimpleGroupsIterator(1,10^8) do
+for g in SimpleGroupsIterator(1,10^9) do
   Print("group ",IsomorphismTypeInfoFiniteSimpleGroup(g).shortname," ",Size(g),"\n");
 od;
 for name in ["M11","M12","M22","M23","M24","J1","J2","J3","J4","HS","McL","He",
@@ -100,7 +102,9 @@ QUIT;
         "square" in lines and len(cycles) == 8 and cycles.get(29) == "23",
         "M23 polynomial check failed",
     )
-    print("GAP agrees on all 161 names and orders, 26 sporadic orders and 15 SmallGroups IDs.")
+    print(
+        f"GAP agrees on all {len(expected)} names and orders, 26 sporadic orders and 15 SmallGroups IDs."
+    )
     print("M23 example has square discriminant and compatible factor degrees", cycles)
     print("These checks alone do not identify its Galois group.")
 

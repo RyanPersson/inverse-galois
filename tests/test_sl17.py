@@ -17,6 +17,10 @@ class TestTrace(unittest.TestCase):
 
 @unittest.skipUnless(shutil.which(os.environ.get("GP", "gp")), "requires PARI/GP")
 class TestArithmetic(unittest.TestCase):
+    def test_hecke(self):
+        marker = "PASS: Hecke arithmetic checks"
+        self.assertIn(marker, run_gp(CHECK.with_name("check_hecke.gp"), marker))
+
     def test_certificate(self):
         self.assertIn(PASS, run_gp())
 

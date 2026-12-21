@@ -10,7 +10,7 @@ The catalogue answers ordinary realizability over ℚ. Evidence has three separa
 | --- | --- |
 | `math` | `established` means a result in the established literature, including a classical result found via a survey. `reported` flags a claim still awaiting review here, including recent preprints and announcements. `conditional` means that a stated unproved hypothesis is needed. These are editorial assessments. |
 | `lean` | A checked declaration in the [atlas library](docs/lean.md), one of the external labels below, or `untracked` when no proof is indexed for the statement. |
-| `computation` | `unchecked` means no separate computation indexed. `local-factorizations` refers to [the M₂₃ checks](tests/check_gap.py). `sl17-arithmetic` refers to the [degree-18 resolvent, root and ramification checks](tests/check_sl17.gp). The [lifting argument](docs/sl2-17.md) explains the deductions from these data. |
+| `computation` | `unchecked` means no separate computation indexed. `local-factorizations` refers to [the M₂₃ checks](tests/check_gap.py). `sl17-arithmetic` refers to the [degree-18 resolvent, root and ramification checks](tests/check_sl17.gp) for the [lifting argument](docs/sl2-17.md). `hecke-83` records [Hecke and finite-field checks](tests/check_hecke.gp) for [PSL₂(729)](docs/hecke.md#level-83). |
 
 For each external label, `lean_source` identifies the proof reference. Record the revision, precise hypotheses and verification limits in the [external review](docs/lean-review.md).
 

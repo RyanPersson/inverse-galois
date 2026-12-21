@@ -17,7 +17,7 @@ DIGESTS = {
 }
 
 
-def run_gp(script=CHECK):
+def run_gp(script=CHECK, marker=PASS):
     proc = subprocess.run(
         [os.environ.get("GP", "gp"), "-q", "-f", "-s", "256M", str(script)],
         check=False,
@@ -25,7 +25,7 @@ def run_gp(script=CHECK):
         text=True,
     )
     # GP can report a parse error while exiting successfully.
-    if proc.returncode or proc.stderr or not proc.stdout.rstrip().endswith(PASS):
+    if proc.returncode or proc.stderr or not proc.stdout.rstrip().endswith(marker):
         raise ValueError(proc.stdout + proc.stderr)
     return proc.stdout
 

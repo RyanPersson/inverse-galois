@@ -22,6 +22,7 @@ class TestAtlas(unittest.TestCase):
             ("math", "proof"),
             ("computation", "local-factorizations"),
             ("computation", "sl17-arithmetic"),
+            ("computation", "hecke-83"),
             ("lean", "GaloisAtlas.realizable_abelian"),
             ("lean", "external"),
             ("lean_source", "sl23-lean"),
@@ -161,7 +162,7 @@ class TestAtlas(unittest.TestCase):
         self.assertNotIn("u39-descent", self.hits("PSU 3 81"))
 
     def test_classification(self):
-        data = self.db.simple()
+        data = self.db.simple(10**8)
         self.assertEqual(len(data), 161)
         self.assertEqual(len({r["size"] for r in data}), 160)
         self.assertEqual(Counter(g["status"] for g in data), {"reported": 7, "established": 154})
@@ -183,6 +184,42 @@ class TestAtlas(unittest.TestCase):
             sum(self.db.status(k)["status"] == "established" for k in self.db.sporadic), 25
         )
 
+    def test_billion(self):
+        data = self.db.simple()
+        self.assertEqual(len(data), 277)
+        self.assertEqual(
+            Counter(r["status"] for r in data), {"established": 266, "reported": 8, "unknown": 3}
+        )
+        self.assertEqual(
+            [r["group"] for r in data if r["status"] == "unknown"],
+            ["PSL 3 11", "PSU 3 13", "PSL 4 4"],
+        )
+        self.assertEqual(data[-1]["group"], "PSL 2 1259")
+        self.assertEqual(self.hits("PSL 2 3^6"), {"level-83"})
+        for key in ["SL 2 729", "PSL 2 3^7", "SL 2 25", "SL 2 29"]:
+            self.assertEqual(self.db.status(key)["status"], "unknown")
+        for sign in ("+", "-"):
+            self.assertEqual(self.db.status(f"POmega{sign} 8 2")["status"], "established")
+            self.assertEqual(self.db.status(f"POmega{sign} 8 4")["status"], "unknown")
+        for key, q, rule in [
+            ("3D4", 2, "triality-two"),
+            ("G2", 4, "g2-four"),
+            ("PSp 6", 3, "symplectic-six-three"),
+            ("PSU 6", 2, "unitary-six-two"),
+        ]:
+            self.assertEqual([t for t in (2, 3, 4) if rule in self.hits(f"{key} {t}")], [q])
+
+    def test_rigidity(self):
+        self.assertIn("orth-square", self.hits("PSp 4 9"))
+        self.assertNotIn("orth-square", self.hits("Omega 7 25"))
+        self.assertNotIn("orth-square", self.hits("Omega 7 4"))
+        for group, prime, rule in [("E6", 5, "e6-prime"), ("2E6", 13, "twisted-e6-prime")]:
+            self.assertIn(rule, self.hits(f"{group} {prime}"))
+            self.assertNotIn(rule, self.hits(f"{group} {prime}^2"))
+            self.assertNotIn(rule, self.hits(f"{group} 7"))
+        self.assertIn("symplectic-two", self.hits("PSp 8 2"))
+        self.assertNotIn("symplectic-two", self.hits("PSp 8 4"))
+
     def test_invalid(self):
         for s in [
             "PSL 1 7",
@@ -203,7 +240,7 @@ class TestAtlas(unittest.TestCase):
             with self.subTest(s=s), self.assertRaises(ValueError):
                 self.db.parse(s)
         with self.assertRaises(ValueError):
-            self.db.simple(10**8 + 1)
+            self.db.simple(10**9 + 1)
 
     def test_cli(self):
         def cli(*args):
@@ -214,8 +251,13 @@ class TestAtlas(unittest.TestCase):
         self.assertIn("mathieu", cli("references", "M23"))
         self.assertIn("u389-lean", cli("references", "PSU", "3", "9"))
         self.assertIn("level157-lean", cli("references", "PSL", "3", "8"))
-        self.assertEqual(cli("unresolved", "--simple"), [])
-        self.assertEqual(len(cli("unresolved", "--simple", "--include-reports")), 7)
+        self.assertEqual(cli("unresolved", "--simple", "--max-order", "100000000"), [])
+        self.assertEqual(len(cli("unresolved", "--simple")), 3)
+        self.assertEqual(len(cli("unresolved", "--simple", "--include-reports")), 11)
+        self.assertEqual(
+            [r["group"] for r in cli("unresolved")],
+            ["SL 2 25", "SL 2 27", "SL 2 29", "SL 2 31", "PSL 3 11", "PSU 3 13", "PSL 4 4"],
+        )
         self.assertEqual(cli("unresolved", "--max-order", "10000"), [])
         watch = cli("unresolved", "--max-order", "10000", "--include-reports")
         self.assertEqual([r["group"] for r in watch], ["SL 2 17"])

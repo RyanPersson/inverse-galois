@@ -3,7 +3,7 @@
 import json
 from pathlib import Path
 
-from .groups import equivalents, parse, simple_keys
+from .groups import SIMPLE_BOUND, equivalents, parse, simple_keys
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -141,7 +141,7 @@ class Atlas:
             ],
         }
 
-    def simple(self, bound=10**8):
+    def simple(self, bound=SIMPLE_BOUND):
         keys = [*simple_keys(bound), *self.sporadic]
         groups = [self.parse(k) for k in keys]
         return [self.status(g.key) for g in sorted(groups, key=lambda g: g.size) if g.size <= bound]

@@ -111,6 +111,7 @@ Finite groups over ℚ <span id="date"></span></div>
 </main>
 <footer class="wrap">
 <a href="https://github.com/RyanPersson/inverse-galois/blob/main/STATUS.md">Read the survey</a>
+ · <a href="https://github.com/RyanPersson/inverse-galois/blob/main/REMAINING.md">What remains?</a>
  · <a href="https://github.com/RyanPersson/inverse-galois/blob/main/docs/lean.md">Lean proofs</a>
  · <a href="https://github.com/RyanPersson/inverse-galois">Data and code</a>
 </footer>
@@ -149,6 +150,7 @@ function rule(id,via="",showCondition=false) {
     (via && via!=="direct"?'<p class="small">Via '+esc(via)+(via.startsWith("central quotient")?" · ordinary conclusion only":"")+'</p>':'')+
     '<div class="small">Lean · '+lean+'</div>'+
     (r.computation==="local-factorizations"?'<p class="small">Local check of discriminant and modular factors only.</p>':'')+
+    (r.computation==="hecke-83"?'<p class="small">PARI/GP checks the Hecke matrices and projective orders. The atlas argument awaits independent review.</p>':'')+
     (r.computation==="sl17-arithmetic"?'<p class="small">PARI/GP checks the triple sums and ramification data. The lifting argument is in the linked note.</p>':'')+'</div>';
 }
 function setDetail(html) {
@@ -193,14 +195,15 @@ function options(values,selected){
 }
 function index(){
   const established=db.simple.filter(k=>db.groups[k].status==="established").length;
-  heading("Group index",db.simple.length+" nonabelian simple groups have order at most 100 million. "+established+" have established records. The other "+(db.simple.length-established)+" rely on recent reports.");
-  tools.innerHTML='<select aria-label="Collection" id="list">'+options(["Seven updates","Simple ≤ 100M","All sporadics","Research leads","All displayed groups"],list)+'</select><input type="search" id="filter" aria-label="Search by group or alias" placeholder="Search groups…" value="'+esc(filter)+'">';
+  const reported=db.simple.filter(k=>db.groups[k].status==="reported").length;
+  heading("Group index",db.simple.length+" nonabelian simple groups have order at most one billion. "+established+" have established records, "+reported+" rely on reports and "+(db.simple.length-established-reported)+" need further research.");
+  tools.innerHTML='<select aria-label="Collection" id="list">'+options(["Seven updates","Simple ≤ 100M","Simple ≤ 1B","All sporadics","Research leads","All displayed groups"],list)+'</select><input type="search" id="filter" aria-label="Search by group or alias" placeholder="Search groups…" value="'+esc(filter)+'">';
   byId("list").onchange=e=>{list=e.target.value;filter="";index()};
   byId("filter").oninput=e=>{filter=e.target.value;table()};
   table();
 }
 function table(){
-  const keys=({"Seven updates":db.meta.historical,"Simple ≤ 100M":db.simple,"All sporadics":db.sporadic,
+  const keys=({"Seven updates":db.meta.historical,"Simple ≤ 100M":db.historicalSimple,"Simple ≤ 1B":db.simple,"All sporadics":db.sporadic,
     "Research leads":db.meta.watch.map(w=>w.group),"All displayed groups":Object.keys(db.groups)})[list];
   const clean=s=>s.toLowerCase().replace(/[^a-z0-9]/g,"");
   const rows=keys.filter(k=>[k,...db.groups[k].aliases].some(a=>clean(a).includes(clean(filter))));

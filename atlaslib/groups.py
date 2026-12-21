@@ -1,6 +1,7 @@
 """Parse notation, normalize p^f and compute orders without a CAS."""
 
 from dataclasses import dataclass
+from itertools import count
 from math import factorial, gcd, isqrt, prod
 
 
@@ -171,16 +172,21 @@ def equivalents(g):
         yield f"Omega {g.d + 1} {field_arg}"
 
 
-def simple_keys(bound):
-    """Representatives for nonabelian simple groups through 10^8.
+SIMPLE_BOUND = 10**9
 
-    Non-L2 part from the 2025 table, cross-checked by tests/check_gap.py.
-    The size bound applies to group orders, independently of permutation degree.
+
+def simple_keys(bound):
+    """Candidates for nonsporadic simple groups through the audited order bound.
+
+    Atlas.simple adds the sporadics and filters by actual group order.
+    tests/check_gap.py compares the result to GAP, including names and aliases.
     """
-    if not 1 <= bound <= 10**8:
-        raise ValueError("the audited nonabelian simple list stops at 100000000")
-    yield from (f"A {d}" for d in range(5, 12))
-    for q in range(7, 586):
+    if not 1 <= bound <= SIMPLE_BOUND:
+        raise ValueError(f"the audited nonabelian simple list stops at {SIMPLE_BOUND}")
+    yield from (f"A {d}" for d in range(5, 13))
+    for q in count(7):
+        if q * (q**2 - 1) > 2 * bound:
+            break
         if q == 9:
             continue
         try:
@@ -189,15 +195,18 @@ def simple_keys(bound):
             continue
         yield f"PSL 2 {q}"
     for name, fields in {
-        "PSL 3": [3, 4, 5, 7, 8, 9],
-        "PSL 4": [3],
+        "PSL 3": [3, 4, 5, 7, 8, 9, 11, 13],
+        "PSL 4": [3, 4],
         "PSL 5": [2],
-        "PSU 3": [3, 4, 5, 7, 8, 9, 11],
+        "PSU 3": [3, 4, 5, 7, 8, 9, 11, 13],
         "PSU 4": [3],
         "PSU 5": [2],
-        "PSp 4": [3, 4, 5],
+        "PSp 4": [3, 4, 5, 7],
         "PSp 6": [2],
-        "G2": [3],
+        "POmega+ 8": [2],
+        "POmega- 8": [2],
+        "3D4": [2],
+        "G2": [3, 4],
         "Sz": [8, 32],
     }.items():
         for q in fields:

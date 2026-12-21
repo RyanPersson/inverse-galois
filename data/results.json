@@ -583,6 +583,28 @@
     ]
   },
   {
+    "id": "level-83",
+    "family": "PSL",
+    "source": "hecke-note",
+    "locator": "Level 83",
+    "statement": "PSL₂(729) occurs over ℚ by reduction of a weight-two newform modulo 3. The projective Frobenius orders at 2 and 5 force the full group.",
+    "math": "reported",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "hecke-83",
+    "when": {
+      "d": 2,
+      "q": 729
+    },
+    "see_also": [
+      "dfv",
+      "zy-mod",
+      "giudici"
+    ]
+  },
+  {
     "id": "dfv-2",
     "family": "PSL",
     "source": "dfv",
@@ -1133,6 +1155,207 @@
     "when": {
       "d": 3,
       "q": 4
+    }
+  },
+  {
+    "id": "symplectic-two",
+    "family": "PSp",
+    "source": "mm",
+    "locator": "II, Theorem 10.3(d), p. 174",
+    "statement": "The simple symplectic groups in even dimension at least six over the field of two elements.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": {
+        "min": 6
+      },
+      "q": 2
+    }
+  },
+  {
+    "id": "orth-plus-two",
+    "family": "POmega+",
+    "source": "mm",
+    "locator": "II, Theorem 10.3(g), p. 174",
+    "statement": "The simple even-dimensional orthogonal groups of plus type over the field of two elements in dimensions ≥ 8.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "q": 2
+    }
+  },
+  {
+    "id": "orth-minus-two",
+    "family": "POmega-",
+    "source": "mm",
+    "locator": "II, Theorem 10.3(h), p. 174",
+    "statement": "The simple even-dimensional orthogonal groups of minus type over the field of two elements in dimensions ≥ 8.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "q": 2
+    }
+  },
+  {
+    "id": "orth-square",
+    "family": "Omega",
+    "source": "mm",
+    "locator": "II, Theorem 7.5(b)",
+    "statement": "The odd-dimensional orthogonal groups over the field of p² elements for odd primes p congruent to ±2 modulo 5.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "f": 2,
+      "p": {
+        "min": 3,
+        "mod": 5,
+        "residues": [
+          2,
+          3
+        ]
+      }
+    }
+  },
+  {
+    "id": "e6-prime",
+    "family": "E6",
+    "source": "mm",
+    "locator": "II, Corollary 8.6 and Theorem 10.3",
+    "statement": "E₆(p) for primes p > 3 congruent to 2 modulo 3 and to one of 4, 5, 6, 9, 16, 17 modulo 19.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "f": 1,
+      "p": {
+        "min": 5,
+        "mod": 57,
+        "residues": [
+          5,
+          17,
+          23,
+          35,
+          44,
+          47
+        ]
+      }
+    }
+  },
+  {
+    "id": "twisted-e6-prime",
+    "family": "2E6",
+    "source": "mm",
+    "locator": "II, Theorem 8.7 and Theorem 10.3",
+    "statement": "²E₆(p) for primes p > 3 congruent to 1 modulo 3 and to one of 2, 3, 10, 13, 14, 15 modulo 19.",
+    "math": "established",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "f": 1,
+      "p": {
+        "min": 5,
+        "mod": 57,
+        "residues": [
+          10,
+          13,
+          22,
+          34,
+          40,
+          52
+        ]
+      }
+    }
+  },
+  {
+    "id": "triality-two",
+    "family": "3D4",
+    "source": "shiina",
+    "locator": "Theorem 0.2, p. 272",
+    "statement": "A braid orbit construction gives a regular realization of ³D₄(2).",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "q": 2
+    }
+  },
+  {
+    "id": "g2-four",
+    "family": "G2",
+    "source": "shiina",
+    "locator": "Theorem 0.2, p. 272",
+    "statement": "A braid orbit construction gives a regular realization of G₂(4).",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "q": 4
+    }
+  },
+  {
+    "id": "symplectic-six-three",
+    "family": "PSp",
+    "source": "shiina",
+    "locator": "Theorem 0.2, p. 272",
+    "statement": "A braid orbit construction gives a regular realization of PSp₆(3).",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 6,
+      "q": 3
+    }
+  },
+  {
+    "id": "unitary-six-two",
+    "family": "PSU",
+    "source": "shiina",
+    "locator": "Theorem 0.2, p. 272",
+    "statement": "A braid orbit construction gives a regular realization of PSU₆(2).",
+    "math": "established",
+    "properties": [
+      "ordinary",
+      "regular"
+    ],
+    "lean": "untracked",
+    "computation": "unchecked",
+    "when": {
+      "d": 6,
+      "q": 2
     }
   },
   {

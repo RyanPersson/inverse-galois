@@ -42,6 +42,14 @@ def verify(atlas):
             require(family == "abelian", f"{i} — abelian proof needs an abelian target")
         if r["computation"] == "local-factorizations":
             require(i == atlas.data["m23"]["result"], f"{i} — no polynomial check for this record")
+        if r["computation"] == "hecke-83":
+            require(
+                i == "level-83"
+                and family == "PSL"
+                and r.get("when") == {"d": 2, "q": 729}
+                and r["properties"] == ["ordinary"],
+                f"{i} — level 83 checks only the ordinary PSL₂(729) argument",
+            )
         if r["computation"] == "sl17-arithmetic":
             require(
                 {"psl17-real": "PSL", "sl17-lift": "SL"}.get(i) == family
@@ -93,6 +101,7 @@ def verify(atlas):
     require(len(atlas.sporadic) == 26, "expected 26 sporadics")
     lie = [x["type"] for x in families.values() if "type" in x]
     require(len(lie) == len(set(lie)) == 16, "expected 16 Lie types")
-    simple = atlas.simple(snap["historical_bound"])
-    require(set(snap["historical"]) <= {g["group"] for g in simple}, "missing historical group")
+    simple = atlas.simple()
+    historical = {g["group"] for g in simple if g["size"] <= snap["historical_bound"]}
+    require(set(snap["historical"]) <= historical, "missing historical group")
     return f"{len(ids)} results, {len(atlas.references)} references, {len(simple)} simple groups"

@@ -271,7 +271,8 @@
             "enum": [
               "unchecked",
               "local-factorizations",
-              "sl17-arithmetic"
+              "sl17-arithmetic",
+              "hecke-83"
             ]
           },
           "when": {

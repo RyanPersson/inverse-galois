@@ -334,5 +334,29 @@
     "title": "SL₂(17), its projective quotient and a totally real realization in Lean",
     "url": "https://github.com/RyanPersson/inverse-galois/blob/main/audits/SL17.lean",
     "publication": "repository"
+  },
+  "shiina": {
+    "authors": "Takehito Shiina",
+    "title": "Rigid braid orbits related to PSL₂(p²) and some simple groups (2003)",
+    "url": "https://www.jstage.jst.go.jp/article/tmj/55/2/55_2_271/_pdf#page=2",
+    "publication": "published"
+  },
+  "giudici": {
+    "authors": "Michael Giudici",
+    "title": "Maximal subgroups of almost simple groups with socle PSL(2,q)",
+    "url": "https://arxiv.org/abs/math/0703685",
+    "publication": "preprint"
+  },
+  "hecke-note": {
+    "authors": "Inverse Galois Atlas",
+    "title": "A level-83 calculation and two leads at level 88",
+    "url": "https://github.com/RyanPersson/inverse-galois/blob/main/docs/hecke.md",
+    "publication": "note"
+  },
+  "remaining": {
+    "authors": "Inverse Galois Atlas",
+    "title": "Which groups remain?",
+    "url": "https://github.com/RyanPersson/inverse-galois/blob/main/REMAINING.md",
+    "publication": "note"
   }
 }

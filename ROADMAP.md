@@ -1,6 +1,6 @@
 # Research priorities
 
-[Current survey](STATUS.md) · [Data conventions](CONTRIBUTING.md) · [Proof boundary](docs/lean.md)
+[Remaining groups](REMAINING.md) · [Current survey](STATUS.md) · [Data conventions](CONTRIBUTING.md) · [Proof boundary](docs/lean.md)
 
 ## 1. Audit the seven reports
 
@@ -11,7 +11,9 @@
 
 ## 2. Determine more exact parameters
 
-- [ ] Check PSL₂(729) against coefficient-field and modular-form tables. Run the same search for missing binary degrees beyond 77. Record the source of each exact image, including ramification hypotheses.
+- [x] Extend the [simple group list](REMAINING.md#the-bounded-list) to order one billion and check the [level-83 calculation for PSL₂(729)](docs/hecke.md#level-83).
+- [ ] Independently review the level-83 argument. Check binary degrees beyond 77 against additional tables.
+- [ ] Verify the [level-88 global inputs](docs/hecke.md#level-88) for PSL₃(11) and PSU₃(13). Search for PSL₄(4) under the names SL₄(4) and PΩ₆⁺(4).
 - [ ] Resolve the change of variables in Nesterov's Theorem 1 before encoding its general conditions. Test low dimensions and both linear and unitary cases against worked examples.
 - [ ] Cover more of the classical rigidity literature. For E₆, ²E₆, E₇, ³D₄ and the Ree families, first identify which results give the simple group over ℚ. Record an auxiliary base field or an unspecified image as such.
 - [ ] Keep regular, ordinary, totally real and ramification-constrained statements independently queryable, even if several apply to the same group.
@@ -19,7 +21,7 @@
 ## 3. Investigate small nonsimple groups
 
 - [x] Check [SL₂(17)](docs/sl2-17.md). The direct construction and a second argument using a degree-18 projective field both give a proper realization.
-- [ ] Extend the [local calculation at 17](docs/sl2-17.md#local-calculations) to other projective fields. Record the actions of inertia and Frobenius separately, especially at involutions.
+- [ ] Investigate [SL₂(25) and SL₂(29)](REMAINING.md#beyond-simple-groups). Extend the [local calculation at 17](docs/sl2-17.md#local-calculations) to other projective fields. Record the actions of inertia and Frobenius separately, especially at involutions.
 - [ ] Begin at the [documented all-groups bound](STATUS.md#how-small-could-a-gap-be). Enumerate all nonsolvable isomorphism classes over an explicitly delimited range where group libraries provide complete coverage. Publish which orders were enumerated and which were skipped.
 - [ ] Record quotient maps, split extensions with nilpotent kernel, direct-product hypotheses and sources for residual candidates. A claim of a least unresolved group must account for every smaller order and the limits of the literature search.
 

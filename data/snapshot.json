@@ -19,9 +19,44 @@
       "note": "The 17 December preprint gives a direct construction. The earlier search lead is retained here for review of the new evidence."
     },
     {
+      "group": "SL 2 25",
+      "source": "remaining",
+      "note": "The square-field theorem gives the projective group. Check for a proper lift to SL₂(𝔽₂₅) over ℚ."
+    },
+    {
+      "group": "SL 2 27",
+      "source": "remaining",
+      "note": "The projective group is covered by Dieulefait, Florit and Vila. Check for a proper lift to SL₂(𝔽₂₇) over ℚ."
+    },
+    {
+      "group": "SL 2 29",
+      "source": "remaining",
+      "note": "Next prime after 23. Look for a totally real projective field and check for a proper lift."
+    },
+    {
+      "group": "SL 2 31",
+      "source": "remaining",
+      "note": "The projective point stabilizer has odd order 465. Check whether the local argument at 23 applies."
+    },
+    {
       "group": "PSL 2 729",
-      "source": "dfv",
-      "note": "Test 3⁶ after the small ternary cases. The degree is even, so the odd-degree examples alone do not apply."
+      "source": "hecke-note",
+      "note": "The level-83 calculation gives projective orders 365 and 364. Independent review is welcome."
+    },
+    {
+      "group": "PSL 3 11",
+      "source": "hecke-note",
+      "note": "The level-88 traces give orders 120 and 133 modulo 11. Check the Galois representation and its field of definition."
+    },
+    {
+      "group": "PSU 3 13",
+      "source": "hecke-note",
+      "note": "The level-88 traces give orders 157 and 56 modulo 13. Check the global input and unitary descent."
+    },
+    {
+      "group": "PSL 4 4",
+      "source": "remaining",
+      "note": "Check the equivalent names SL₄(4) and PΩ₆⁺(4). Prime-field theorems do not apply directly."
     }
   ],
   "smallgroups": {

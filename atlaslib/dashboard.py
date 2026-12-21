@@ -52,7 +52,12 @@ def render(db):
         }
         return key
 
-    simple = [add(r) for r in db.simple()]
+    simple = []
+    historical = []
+    for row in db.simple():
+        simple.append(add(row))
+        if row["size"] <= db.snapshot["historical_bound"]:
+            historical.append(row["group"])
     for key in db.sporadic:
         add(db.status(key))
     for item in db.snapshot["watch"]:
@@ -65,6 +70,7 @@ def render(db):
     bundle = {
         "groups": groups,
         "simple": simple,
+        "historicalSimple": historical,
         "sporadic": list(db.sporadic),
         "matrices": matrices,
         "primes": PRIMES,

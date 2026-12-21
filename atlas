@@ -6,6 +6,7 @@ import json
 from collections import Counter
 
 from atlaslib.catalog import Atlas
+from atlaslib.groups import SIMPLE_BOUND
 
 
 def parser():
@@ -24,11 +25,11 @@ def parser():
     sp.add_argument("--dimension", type=int)
     sp.add_argument("--json", action="store_true")
     for name, msg in [
-        ("simple", "nonabelian simple groups up to a bound ≤ 10^8"),
+        ("simple", "nonabelian simple groups up to a bound ≤ 10^9"),
         ("unresolved", "research leads only, never a list of proven open cases"),
     ]:
         sp = sub.add_parser(name, help=msg)
-        sp.add_argument("--max-order", type=int, default=10**8)
+        sp.add_argument("--max-order", type=int, default=SIMPLE_BOUND, help="default 1000000000")
         sp.add_argument("--json", action="store_true")
         if name == "unresolved":
             sp.add_argument(
