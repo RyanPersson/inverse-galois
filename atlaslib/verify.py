@@ -42,6 +42,12 @@ def verify(atlas):
             require(family == "abelian", f"{i} — abelian proof needs an abelian target")
         if r["computation"] == "local-factorizations":
             require(i == atlas.data["m23"]["result"], f"{i} — no polynomial check for this record")
+        if r["computation"] == "sl17-arithmetic":
+            require(
+                {"psl17-real": "PSL", "sl17-lift": "SL"}.get(i) == family
+                and r.get("when") == {"d": 2, "q": 17},
+                f"{i} — arithmetic check applies only to the degree-18 example",
+            )
         if "date" in r:
             date.fromisoformat(r["date"] if len(r["date"]) == 10 else r["date"] + "-01")
             require(r["date"] <= atlas.snapshot["reviewed"], f"{i} — future entry")

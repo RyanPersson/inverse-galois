@@ -310,5 +310,29 @@
     "title": "From a generalized Hecke eigenspace at level 157 to the full group SL₃(8) in Lean (v2)",
     "url": "https://isitsolved.com/journal/2612.01513/from-a-generalized-hecke-eigenspace-at-level-157-to-the-full",
     "publication": "manuscript"
+  },
+  "tanaka": {
+    "authors": "Toru Tanaka (submitter)",
+    "title": "Realization of SL₂(𝔽₁₇) as a Galois Group over ℚ, v1",
+    "url": "https://hexagonmath.org/2612.03555v1",
+    "publication": "preprint"
+  },
+  "sl17-lean": {
+    "authors": "TruthMines",
+    "title": "Realization of SL₂(𝔽₁₇) over ℚ in Lean",
+    "url": "https://github.com/tomato414941/truth-mines/blob/93b584268c568710cf45c22c78812c9a8580bd69/TruthMines/InverseGaloisOverQ.lean#L32",
+    "publication": "repository"
+  },
+  "sl17-note": {
+    "authors": "Inverse Galois Atlas",
+    "title": "Lifting PSL₂(17) over ℚ",
+    "url": "https://github.com/RyanPersson/inverse-galois/blob/main/docs/sl2-17.md",
+    "publication": "note"
+  },
+  "sl17-audit": {
+    "authors": "Inverse Galois Atlas",
+    "title": "SL₂(17), its projective quotient and a totally real realization in Lean",
+    "url": "https://github.com/RyanPersson/inverse-galois/blob/main/audits/SL17.lean",
+    "publication": "repository"
   }
 }

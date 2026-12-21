@@ -270,7 +270,8 @@
           "computation": {
             "enum": [
               "unchecked",
-              "local-factorizations"
+              "local-factorizations",
+              "sl17-arithmetic"
             ]
           },
           "when": {

@@ -2,7 +2,9 @@
 
 **19 December 2026** · [Atlas library](lean.md) · [Survey](../STATUS.md) · [Evidence labels](../CONTRIBUTING.md#evidence)
 
-The most consequential addition is **SL₂(23) over ℚ**. We rebuilt a proof of the lift. Among the [seven recent simple-group reports](../STATUS.md#seven-updates-to-the-small-simple-group-list), two have complete Lean statements for specific splitting fields and three have formalized steps. We found no complete Lean realization for M₂₃ or Sz(32) in the projects checked.
+**Correction, 20 December 2026.** The original review missed the [TruthMines proof of SL₂(17)](sl2-17.md) submitted on 17 December. The addendum covers this realization, the totally real twist and a second argument using the lifting strategy at 23.
+
+On 19 December we rebuilt a proof of **SL₂(23) over ℚ**. Among the [seven recent simple-group reports](../STATUS.md#seven-updates-to-the-small-simple-group-list), two have complete Lean statements for specific splitting fields and three have formalized steps. We found no complete Lean realization for M₂₃ or Sz(32) in the projects checked.
 
 We checked the default branches of the three previously cited projects. All three still pointed to the same revisions. We expanded the review to individual group repositories, proof collections and a versioned research archive. This is a snapshot of public work we could locate. Absence from the table cannot establish that a case is open.
 
@@ -24,7 +26,7 @@ We checked the default branches of the three previously cited projects. All thre
 
 1. The [degree-24 polynomial](https://github.com/joshuaalsalihi/sl2-f23-galois/blob/51cbff371d6707f60e2d83f004548547a8bf3616/Targets.lean#L46-L85) has totally real splitting field with group PSL₂(23), of order 6,072.
 2. The [assembly](https://github.com/joshuaalsalihi/sl2-f23-galois/blob/51cbff371d6707f60e2d83f004548547a8bf3616/Targets.lean#L162) handles the real place and every odd prime, singling out 7, 13, 23, 47, 61 and 113. [The reduction](https://github.com/joshuaalsalihi/sl2-f23-galois/blob/51cbff371d6707f60e2d83f004548547a8bf3616/Sl2F23Galois/EmbeddingReduction.lean) uses reciprocity at 2 and kills the global obstruction. Perfectness makes the lift surjective.
-3. [Our check](../audits/SL23.lean) unpacks the witness, derives finite dimensionality from finiteness of the full automorphism group and reverses the isomorphism. This gives the atlas witness for SL₂(23), of order 12,144. The lift theorem gives no signature. Nothing in the calculation supplies the lift at 17.
+3. [Our check](../audits/SL23.lean) unpacks the witness, derives finite dimensionality from finiteness of the full automorphism group and reverses the isomorphism. This gives the atlas witness for SL₂(23), of order 12,144. The lift theorem gives no signature. A [quadratic twist](../GaloisAtlas/RealTwist.lean) gives existence of a totally real realization. The [calculation at 17](sl2-17.md) requires different local data.
 
 The upstream audit passed for 3,399 library declarations and 15 declarations in `Targets`. The final theorem, the projective statements and the finite-witness restatement use only standard axioms. The following commands reproduce the checks with Lean **4.37.0-rc1**. Set `ATLAS` to the absolute path of this repository and work in the external checkout at `51cbff371d6707f60e2d83f004548547a8bf3616`.
 
@@ -107,4 +109,4 @@ We read the separate [solvable endpoint](https://github.com/Timeroot/InverseGalo
 | Google DeepMind Formal Papers · source review | Hilbert irreducibility over [ℚ](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/FieldTheory/Galois/HilbertIrreducibilityRat.lean#L616) and [number fields](https://github.com/google-deepmind/formal-papers/blob/6fbdced1be1cb1154052f19f5ca64052e32dc819/PaperLib/FieldTheory/Galois/HilbertNumberField.lean#L894) supplies specialization tools. A particular Galois group still needs identification. |
 | Other sources | [Recovery.lean](https://github.com/luiscnoguera/Inverse-Galois-problem/blob/9b6e833fe07ae929929e0aab3f6b652f7f9d97c3/formal/Recovery.lean#L144) proves auxiliary lemmas including an obstruction involving an involution. [`inverse_galois_final`](https://github.com/AEjonanonymous/Orbit-Sum-Origami/blob/df833c3fe4125b3bb73bc9cd25b6fdc8a449c54c/Inverse_Galois_Final.lean#L26) assumes symmetry and irreducibility of a polynomial and concludes existence of such a polynomial. It has no Galois-group conclusion. |
 
-No checked source here closes the general problem, proves every PSL₂(pᶠ) over ℚ, or resolves the atlas search leads SL₂(17) and PSL₂(729). See [the survey](../STATUS.md#psl2-over-finite-fields) for the known ranges in the literature.
+The general problem, uniform coverage of PSL₂(pᶠ) over ℚ and the search lead PSL₂(729) remain beyond the checked results here. See [the survey](../STATUS.md#psl2-over-finite-fields) for the known ranges in the literature.

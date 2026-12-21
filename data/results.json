@@ -809,6 +809,93 @@
     "date": "2026-09-03"
   },
   {
+    "id": "sl17-tower",
+    "family": "SL",
+    "source": "tanaka",
+    "locator": "Theorem 1.1 and §6, exists_galois_extension_rat_sl2f17",
+    "statement": "A tower of degrees 18, 8, 17 and 2 gives a Galois extension with group SL₂(17). The direct theorem leaves its signature unspecified.",
+    "math": "reported",
+    "properties": [
+      "ordinary"
+    ],
+    "lean": "external",
+    "lean_source": "sl17-lean",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "q": 17
+    },
+    "date": "2026-12-17"
+  },
+  {
+    "id": "sl17-twist",
+    "family": "SL",
+    "source": "sl17-note",
+    "locator": "SL17.lean, sl17_totally_real",
+    "statement": "A totally real SL₂(17) extension exists by applying the quadratic twist theorem to the direct realization. This statement is existential.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "totally-real"
+    ],
+    "lean": "external",
+    "lean_source": "sl17-audit",
+    "computation": "unchecked",
+    "when": {
+      "d": 2,
+      "q": 17
+    },
+    "see_also": [
+      "tanaka",
+      "sl17-lean"
+    ]
+  },
+  {
+    "id": "psl17-real",
+    "family": "PSL",
+    "source": "sl17-note",
+    "locator": "SL17.lean, psl17_splitting_field and sl17_compatible. Independent calculation in Two classes of triples.",
+    "statement": "The splitting field of the degree-18 polynomial f18 is totally real with group PSL₂(17). Restriction from the explicit SL₂(17) tower agrees with the central quotient.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "totally-real",
+      "polynomial"
+    ],
+    "lean": "external",
+    "computation": "sl17-arithmetic",
+    "when": {
+      "d": 2,
+      "q": 17
+    },
+    "see_also": [
+      "tanaka",
+      "sl17-lean"
+    ],
+    "lean_source": "sl17-audit"
+  },
+  {
+    "id": "sl17-lift",
+    "family": "SL",
+    "source": "sl17-note",
+    "locator": "Local calculations and Global lift",
+    "statement": "The specific degree-18 projective example lifts to SL₂(17) by the local tests and Brauer reciprocity. A central twist allows a totally real lift of the same projective map.",
+    "math": "reported",
+    "properties": [
+      "ordinary",
+      "totally-real"
+    ],
+    "lean": "untracked",
+    "computation": "sl17-arithmetic",
+    "when": {
+      "d": 2,
+      "q": 17
+    },
+    "see_also": [
+      "tanaka"
+    ]
+  },
+  {
     "id": "psl23-real",
     "family": "PSL",
     "source": "psl23-lean",
@@ -833,7 +920,7 @@
     "family": "SL",
     "source": "sl23-lean",
     "locator": "Solution.lean, Sl2F23Galois.sl2_f23_isRealizable",
-    "statement": "SL₂(23) occurs over ℚ by lifting the PSL₂(23) splitting field of f23Q. Total reality is proved for the projective field only.",
+    "statement": "SL₂(23) occurs over ℚ by lifting the PSL₂(23) splitting field of f23Q. The cited lift theorem gives an ordinary realization.",
     "math": "reported",
     "properties": [
       "ordinary"

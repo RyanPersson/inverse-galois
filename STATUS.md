@@ -1,6 +1,6 @@
 # The inverse Galois problem over ℚ
 
-**Literature survey of 17 December 2026** · [Lean review of 19 December](docs/lean-review.md) · [Look up a group](README.md#look-up-a-group) · [Sources](data/references.json) · [What the labels mean](CONTRIBUTING.md#evidence)
+**Literature survey of 17 December 2026** · [Lean review of 19 December](docs/lean-review.md) · [SL₂(17) update of 20 December](docs/sl2-17.md) · [Look up a group](README.md#look-up-a-group) · [Sources](data/references.json) · [Evidence](CONTRIBUTING.md#evidence)
 
 The ordinary question asks, for a finite group $G$, whether there is a finite Galois extension $L/\mathbb Q$ with $\operatorname{Gal}(L/\mathbb Q)\cong G$. The general problem is open. Two advances change the short list considerably. Every prime field already works for PSL₂, and recent manuscripts address all seven entries left unreferenced in a widely used 2025 list of small simple groups.
 
@@ -55,10 +55,12 @@ A realization of SL₂ gives a projective quotient. In the reverse direction the
 
 - In even characteristic the center is trivial. In odd characteristic SL₂(3) is solvable, and SL₂(9) is the double cover of A₆. The primes 5, 7 and 11 have earlier regular constructions reviewed in [Karabiyik, §1.1](https://arxiv.org/abs/2609.03946v1).
 - For **13 and 19**, [Karabiyik, Theorems 1.1–1.2 and §2.5](https://arxiv.org/abs/2609.03946v1) reports totally real SL₂ extensions. Polynomials of degree 14 and 20 first give projective fields. Böge's local criterion and a twist enter the lifting argument. Corollary 5.1 treats $\mathrm{SL}_2(\mathbb Z/p^m\mathbb Z)$, a different coefficient ring from $\mathbb F_{p^m}$ when $m>1$.
-- **SL₂(17)** has order $17(17^2-1)=4{,}896$. The prime theorem solves its quotient. The [PGL₂(17) rigidity example](docs/lean-review.md#further-timeroot-statements-inspected-at-source) concerns a different group. We have no lift indexed and make no claim of minimality.
+- **SL₂(17)** has order $17(17^2-1)=4{,}896$. [Hexagon 2612.03555v1, Theorem 1.1](https://hexagonmath.org/2612.03555v1), submitted by Toru Tanaka, constructs the full field using a tower of degrees 18, 8, 17 and 2. The [Lean proof](https://github.com/tomato414941/truth-mines/blob/93b584268c568710cf45c22c78812c9a8580bd69/TruthMines/InverseGaloisOverQ.lean#L32) gives an ordinary realization. Our [independent lifting argument](docs/sl2-17.md) starts from Table 1 and checks the projective group and the local conditions at every place. A [separate trace calculation](docs/sl2-17.md#the-signature-of-the-explicit-tower) shows the explicit tower is totally real.
 - **SL₂(23)** has order 12,144. [Calegari's example](https://galoisrepresentations.org/2026/09/20/an-even-psl_2f_23-galois-extension/) addresses the projective group. A [separate Lean project](https://github.com/joshuaalsalihi/sl2-f23-galois/blob/51cbff371d6707f60e2d83f004548547a8bf3616/Solution.lean#L22) proves the lift over ℚ. We [rebuilt the proof and checked the finite Galois witness](docs/lean-review.md#the-lift-at-23). Total reality is proved for the PSL₂(23) splitting field. The SL₂(23) theorem gives an ordinary realization.
 
-The issue already occurs for cyclic groups. Complex conjugation has order at most two in a $C_4$ extension and therefore maps trivially to its quadratic quotient. So ℚ(i) cannot be that quotient, even though $C_4$ itself occurs over ℚ, for example in ℚ(ζ₅).
+**Both 17 and 23 admit totally real lifts.** For any prime $p\ge5$, SL₂($p$) is perfect with unique involution $-I$. If complex conjugation maps to $-I$, twisting by the character of ℚ(i) kills it, preserves the projective quotient and retains surjectivity. See the [general Lean theorem](GaloisAtlas/RealTwist.lean). This existence argument alone leaves the signature of any given witness unspecified.
+
+The dependence on the chosen quotient already occurs for cyclic groups. Complex conjugation has order at most two in a $C_4$ extension and therefore maps trivially to its quadratic quotient. So ℚ(i) cannot be that quotient, even though $C_4$ itself occurs over ℚ, for example in ℚ(ζ₅).
 
 ## Seven updates to the small simple group list
 

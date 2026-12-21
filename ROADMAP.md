@@ -18,13 +18,15 @@
 
 ## 3. Investigate small nonsimple groups
 
-- [ ] Check SL₂(17) against recent lifting work. Look for a degree-18 projective field with the needed local conditions and a certified proper lift. Failure for one field cannot rule out another field.
+- [x] Check [SL₂(17)](docs/sl2-17.md). The direct construction and a second argument using a degree-18 projective field both give a proper realization.
+- [ ] Extend the [local calculation at 17](docs/sl2-17.md#local-calculations) to other projective fields. Record the actions of inertia and Frobenius separately, especially at involutions.
 - [ ] Begin at the [documented all-groups bound](STATUS.md#how-small-could-a-gap-be). Enumerate all nonsolvable isomorphism classes over an explicitly delimited range where group libraries provide complete coverage. Publish which orders were enumerated and which were skipped.
 - [ ] Record quotient maps, split extensions with nilpotent kernel, direct-product hypotheses and sources for residual candidates. A claim of a least unresolved group must account for every smaller order and the limits of the literature search.
 
 ## 4. Extend the checked mathematics
 
 - [x] Rebuild and audit [FelixDou's solvable proof](docs/lean-review.md#solvable-groups-and-extensions) and [the SL₂(23) lift](docs/lean-review.md#the-lift-at-23) on their original toolchains.
+- [x] Prove [properness for perfect central extensions](GaloisAtlas/Embedding.lean) and [total reality by twisting](GaloisAtlas/RealTwist.lean).
 - [ ] Build and audit Timeroot's separate Shafarevich proof. The [first review](docs/lean-review.md#regular-realizations) built the regular families and selected ordinary results.
 - [ ] Formalize further reductions for proper lifts and disjoint realizations. Identify the precise specialization theorem needed to obtain ordinary realizations from regular covers.
 - [ ] Develop independently checkable certificates for explicit polynomials. Keep external computation separate from what Lean has reconstructed.

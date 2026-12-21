@@ -148,7 +148,8 @@ function rule(id,via="",showCondition=false) {
     source(r.source)+'<div class="small">'+esc(r.locator)+'</div>'+
     (via && via!=="direct"?'<p class="small">Via '+esc(via)+(via.startsWith("central quotient")?" · ordinary conclusion only":"")+'</p>':'')+
     '<div class="small">Lean · '+lean+'</div>'+
-    (r.computation==="local-factorizations"?'<p class="small">Local check of discriminant and modular factors only.</p>':'')+'</div>';
+    (r.computation==="local-factorizations"?'<p class="small">Local check of discriminant and modular factors only.</p>':'')+
+    (r.computation==="sl17-arithmetic"?'<p class="small">PARI/GP checks the triple sums and ramification data. The lifting argument is in the linked note.</p>':'')+'</div>';
 }
 function setDetail(html) {
   detail.innerHTML=html;

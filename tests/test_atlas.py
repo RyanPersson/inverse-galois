@@ -21,6 +21,7 @@ class TestAtlas(unittest.TestCase):
             ("id", "shafarevich"),
             ("math", "proof"),
             ("computation", "local-factorizations"),
+            ("computation", "sl17-arithmetic"),
             ("lean", "GaloisAtlas.realizable_abelian"),
             ("lean", "external"),
             ("lean_source", "sl23-lean"),
@@ -82,7 +83,7 @@ class TestAtlas(unittest.TestCase):
         for f in (1, 9, 77, 79, 127):
             for group in ("PSL", "SL"):
                 self.assertEqual(self.db.status(f"{group} 2 2^{f}")["status"], "established")
-        for k in ["PSL 2 2^78", "PSL 2 2^83", "PSL 2 7^8", "SL 2 17", "SL 2 13^2", "Sz 2^23"]:
+        for k in ["PSL 2 2^78", "PSL 2 2^83", "PSL 2 7^8", "SL 2 17^2", "SL 2 13^2", "Sz 2^23"]:
             self.assertEqual(self.db.status(k)["status"], "unknown", k)
         self.assertIn("sz-table-31", self.hits("Suzuki 2^1971"))
         powers = [
@@ -109,6 +110,29 @@ class TestAtlas(unittest.TestCase):
         self.assertIn("sl-lifts", self.hits("PSL 2 13"))
         self.assertNotIn("prime", self.hits("SL 2 13"))
         self.assertIn("mestre", self.hits("SL 2 9"))
+
+    def test_sl17_evidence(self):
+        cover = self.db.status("SL 2 17")
+        self.assertEqual(cover["status"], "reported")
+        rows = {r["id"]: r for r in cover["evidence"]}
+        self.assertEqual(rows["sl17-tower"]["conclusions"], ["ordinary"])
+        self.assertEqual(rows["sl17-tower"]["lean_source"], "sl17-lean")
+        self.assertEqual(rows["sl17-twist"]["lean_source"], "sl17-audit")
+        self.assertIn("totally-real", rows["sl17-twist"]["conclusions"])
+        self.assertEqual(rows["sl17-lift"]["computation"], "sl17-arithmetic")
+        self.assertEqual(rows["sl17-lift"]["lean"], "untracked")
+        self.assertNotIn("psl17-real", rows)
+        proj = {r["id"]: r for r in self.db.status("PSL 2 17")["evidence"]}
+        self.assertEqual(
+            proj["psl17-real"]["conclusions"], ["ordinary", "totally-real", "polynomial"]
+        )
+        self.assertEqual(proj["psl17-real"]["lean_source"], "sl17-audit")
+        self.assertEqual(proj["sl17-twist"]["conclusions"], ["ordinary"])
+        for group in ["SL 3 17", "SL 2 17^2", "PSL 2 17^2", "SL 2 19"]:
+            self.assertFalse(self.hits(group) & {*rows, "psl17-real"})
+        next(r for r in self.db.rows if r["id"] == "sl17-lift")["when"]["q"] = 19
+        with self.assertRaises(ValueError):
+            verify(self.db)
 
     def test_lean_scope(self):
         def row(group, key):
@@ -192,4 +216,7 @@ class TestAtlas(unittest.TestCase):
         self.assertIn("level157-lean", cli("references", "PSL", "3", "8"))
         self.assertEqual(cli("unresolved", "--simple"), [])
         self.assertEqual(len(cli("unresolved", "--simple", "--include-reports")), 7)
-        self.assertEqual(len(cli("unresolved", "--max-order", "10000")), 1)
+        self.assertEqual(cli("unresolved", "--max-order", "10000"), [])
+        watch = cli("unresolved", "--max-order", "10000", "--include-reports")
+        self.assertEqual([r["group"] for r in watch], ["SL 2 17"])
+        self.assertIn("sl17-lean", cli("references", "SL", "2", "17"))

@@ -1,6 +1,6 @@
 {
   "base": "Q",
-  "reviewed": "2026-12-19",
+  "reviewed": "2026-12-20",
   "historical_source": "zy-list",
   "historical_bound": 100000000,
   "historical": [
@@ -15,8 +15,8 @@
   "watch": [
     {
       "group": "SL 2 17",
-      "source": "karabiyik",
-      "note": "§1.1 surveys earlier prime cases and Theorem 1.1 adds 13 and 19. Check the intervening prime 17 for later lifts."
+      "source": "tanaka",
+      "note": "The 17 December preprint gives a direct construction. The earlier search lead is retained here for review of the new evidence."
     },
     {
       "group": "PSL 2 729",
